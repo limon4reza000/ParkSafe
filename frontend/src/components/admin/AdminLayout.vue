@@ -5,8 +5,8 @@
     <aside class="admin-sidebar" :class="{ open: mobileOpen }">
       <div class="sidebar-brand">
         <router-link to="/admin" class="brand-link">
-          <img src="/logo.png" alt="Parkly" class="brand-logo" onerror="this.style.display='none'" />
-          <span v-if="!collapsed" class="brand-text">Parkly <small>Admin</small></span>
+          <img src="/logo.png" alt="ParkSafe" class="brand-logo" onerror="this.style.display='none'" />
+          <span v-if="!collapsed" class="brand-text">ParkSafe <small>Admin</small></span>
         </router-link>
         <button class="collapse-btn desktop-only" @click="collapsed = !collapsed" title="Toggle Sidebar" aria-label="Toggle Sidebar">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">

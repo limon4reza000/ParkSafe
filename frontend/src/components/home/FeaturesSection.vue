@@ -102,7 +102,7 @@ onBeforeUnmount(() => {
           <span class="title-gradient">urban mobility.</span>
         </h2>
         <p class="section-subtitle">
-          Parkly replaces circling the block with instant discovery, transparent rates, and guaranteed spots.
+          ParkSafe replaces circling the block with instant discovery, transparent rates, and guaranteed spots.
         </p>
       </div>
 

@@ -7,7 +7,7 @@ return [
     | Cross-Origin Resource Sharing (CORS) Configuration
     |--------------------------------------------------------------------------
     |
-    | Configured for Parkly Vue 3 SPA first-party cookie-based authentication.
+    | Configured for ParkSafe Vue 3 SPA first-party cookie-based authentication.
     | When supports_credentials is true, allowed_origins cannot be wildcard (*).
     | Local development uses http://localhost:5173 consistently.
     |

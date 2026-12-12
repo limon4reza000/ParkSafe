@@ -1,10 +1,10 @@
 <script setup>
 /**
- * AskParklyView — Dedicated Multi-Language & Voice-Enabled AI Parking Chatbot
- * Uses the redesigned ParklyChatInterface while preserving global Header/Footer.
+ * AskParkSafeView — Dedicated Multi-Language & Voice-Enabled AI Parking Chatbot
+ * Uses the redesigned ParkSafeChatInterface while preserving global Header/Footer.
  */
 import { useRouter } from 'vue-router'
-import ParklyChatInterface from '../components/chat/ParklyChatInterface.vue'
+import ParkSafeChatInterface from '../components/chat/ParkSafeChatInterface.vue'
 
 const router = useRouter()
 
@@ -16,8 +16,8 @@ function handleSwitchTab(tab) {
 </script>
 
 <template>
-  <div class="ask-parkly-page">
-    <ParklyChatInterface
+  <div class="ask-parksafe-page">
+    <ParkSafeChatInterface
       :show-tabs="true"
       active-tab="ai"
       direct-tab-label="Back to Home"
@@ -28,7 +28,7 @@ function handleSwitchTab(tab) {
 </template>
 
 <style scoped>
-.ask-parkly-page {
+.ask-parksafe-page {
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;

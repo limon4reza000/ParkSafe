@@ -1,12 +1,12 @@
 <script setup>
 /**
  * ParkingIllustration Component
- * Premium original vector illustration for Parkly Authentication.
+ * Premium original vector illustration for ParkSafe Authentication.
  * Features:
  * - Multi-level parking garage structure with architectural lines
  * - Sleek modern EV/car parked in a designated bay with neon floor guide markings
  * - Isometric parking bays with 'P' emblems
- * - Location pin badge ("Parkly Spot AI")
+ * - Location pin badge ("ParkSafe Spot AI")
  * - Subtle road / access pathway
  * - Live parking availability indicators (e.g. "Spot #24 Available", "Level 2 • 88% Empty")
  * - 100% theme-adaptive via CSS variables and currentColor.
@@ -97,9 +97,9 @@
       <line x1="280" y1="165" x2="400" y2="115" stroke="var(--color-border)" stroke-width="1.5" />
       <line x1="280" y1="195" x2="400" y2="145" stroke="var(--color-border)" stroke-width="1.5" />
 
-      <!-- Garage Modern Signboard 'PARKLY' -->
+      <!-- Garage Modern Signboard 'PARKSAFE' -->
       <rect x="235" y="45" width="70" height="20" rx="4" fill="var(--color-surface)" stroke="var(--color-primary)" stroke-width="1.5" />
-      <text x="270" y="59" fill="var(--color-primary)" font-family="system-ui, sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" text-anchor="middle">PARKLY</text>
+      <text x="270" y="59" fill="var(--color-primary)" font-family="system-ui, sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" text-anchor="middle">PARKSAFE</text>
 
       <!-- PARKING BAYS (On Ground Deck) -->
       <!-- Bay 1 (Empty with green status line) -->

@@ -103,7 +103,7 @@ onUnmounted(() => {
               :class="{ 'is-unread': !item.read_at }"
             >
               <div class="notif-body" @click="handleOpen(item)">
-                <strong>{{ item.data?.title || 'Parkly Update' }}</strong>
+                <strong>{{ item.data?.title || 'ParkSafe Update' }}</strong>
                 <p>{{ item.data?.message || '' }}</p>
                 <small>{{ item.created_at }}</small>
               </div>
@@ -130,7 +130,7 @@ onUnmounted(() => {
 
         <aside class="notif-card prefs-card">
           <h2>Channel Preferences</h2>
-          <p class="notif-sub">Choose how you want to receive Parkly alerts.</p>
+          <p class="notif-sub">Choose how you want to receive ParkSafe alerts.</p>
           <label class="pref-row">
             <input v-model="store.preferences.in_app" type="checkbox" />
             <span>In-App Notifications</span>

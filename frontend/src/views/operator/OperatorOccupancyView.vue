@@ -552,7 +552,7 @@ onMounted(loadFacilities)
   line-height: 1.55;
 }
 
-.occupancy-notice > .parkly-sprite-icon {
+.occupancy-notice > .parksafe-sprite-icon {
   width: 17px;
   flex: 0 0 17px;
   margin-top: 1px;
@@ -586,8 +586,8 @@ onMounted(loadFacilities)
   background: var(--color-primary-light);
 }
 
-.selected-facility-icon .parkly-sprite-icon,
-.vehicle-icon .parkly-sprite-icon {
+.selected-facility-icon .parksafe-sprite-icon,
+.vehicle-icon .parksafe-sprite-icon {
   width: 19px;
   height: 19px;
 }
@@ -646,7 +646,7 @@ onMounted(loadFacilities)
   border-radius: 11px;
 }
 
-.summary-icon .parkly-sprite-icon {
+.summary-icon .parksafe-sprite-icon {
   width: 18px;
   height: 18px;
 }
@@ -797,7 +797,7 @@ onMounted(loadFacilities)
   margin-bottom: 4px;
 }
 
-.state-icon .parkly-sprite-icon {
+.state-icon .parksafe-sprite-icon {
   width: 19px;
   height: 19px;
 }
@@ -839,7 +839,7 @@ onMounted(loadFacilities)
   text-decoration: none;
 }
 
-.occupancy-link .parkly-sprite-icon {
+.occupancy-link .parksafe-sprite-icon {
   width: 14px;
 }
 
@@ -877,7 +877,7 @@ onMounted(loadFacilities)
     flex-direction: column;
   }
 
-  .occupancy-controls :deep(.parkly-button) {
+  .occupancy-controls :deep(.parksafe-button) {
     width: 100%;
   }
 

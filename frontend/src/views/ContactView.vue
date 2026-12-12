@@ -2,7 +2,7 @@
 /**
  * ContactView Component
  * Route: /contact
- * Public support and problem report form for Parkly.
+ * Public support and problem report form for ParkSafe.
  * Communicates with POST /api/v1/support/contact
  */
 import { ref, onMounted } from 'vue'
@@ -77,7 +77,7 @@ async function handleSubmit() {
           <span class="eyebrow-dot" aria-hidden="true"></span>
           <span>Support & Assistance</span>
         </div>
-        <h1 class="header-title">Contact Parkly Support</h1>
+        <h1 class="header-title">Contact ParkSafe Support</h1>
         <p class="header-lead">
           Have a question about a booking, need help finding a facility in Dhaka, or noticed a discrepancy in reported availability or pricing? Send us a message below.
         </p>
@@ -91,7 +91,7 @@ async function handleSubmit() {
           <h2 class="card-title">Official Desk</h2>
           <div class="info-item">
             <span class="info-label">Email Support</span>
-            <a href="mailto:support@parkly.com.bd" class="info-val link">support@parkly.com.bd</a>
+            <a href="mailto:support@parksafe.com.bd" class="info-val link">support@parksafe.com.bd</a>
           </div>
           <div class="info-item">
             <span class="info-label">Helpline</span>

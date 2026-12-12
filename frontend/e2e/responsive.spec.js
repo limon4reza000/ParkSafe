@@ -7,7 +7,7 @@ for (const width of [320, 390, 820, 1024, 1440, 1918]) {
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     const scene = page.locator('.parking-canvas-svg')
     await expect(scene).toBeVisible({ timeout: 15000 })
-    const surfaces = page.locator('.parkly-homepage, .parkly-homepage > section')
+    const surfaces = page.locator('.parksafe-homepage, .parksafe-homepage > section')
     expect(await surfaces.count()).toBeGreaterThan(10)
     for (const surface of await surfaces.all()) {
       await expect(surface).toHaveCSS('background-color', 'rgb(255, 255, 255)')

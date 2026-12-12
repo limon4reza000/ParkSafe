@@ -1,4 +1,4 @@
-# Parkly Parking Details — Exact Design Specification
+# ParkSafe Parking Details — Exact Design Specification
 
 Extracted from `parking-details-design.html` (authoritative visual reference).
 

@@ -41,7 +41,7 @@ describe('Component Lifecycle & Unmount Safety', () => {
       })
 
       // Script should be injected into document.head
-      const script = document.getElementById('parkly-faq-jsonld')
+      const script = document.getElementById('parksafe-faq-jsonld')
       expect(script).not.toBeNull()
       expect(script?.getAttribute('type')).toBe('application/ld+json')
 
@@ -51,7 +51,7 @@ describe('Component Lifecycle & Unmount Safety', () => {
       }).not.toThrow()
 
       // Script should be removed from head
-      expect(document.getElementById('parkly-faq-jsonld')).toBeNull()
+      expect(document.getElementById('parksafe-faq-jsonld')).toBeNull()
       expect(removeEventListenerSpy).toHaveBeenCalledWith('hashchange', expect.any(Function))
     })
 
@@ -68,7 +68,7 @@ describe('Component Lifecycle & Unmount Safety', () => {
         })
         expect(() => wrapper.unmount()).not.toThrow()
       }
-      expect(document.getElementById('parkly-faq-jsonld')).toBeNull()
+      expect(document.getElementById('parksafe-faq-jsonld')).toBeNull()
     })
   })
 

@@ -1,6 +1,6 @@
-# Contributing to Parkly
+# Contributing to ParkSafe
 
-Welcome to Parkly! To ensure platform stability, accessible navigation, and high code quality across our Vue 3 frontend and Laravel backend, please adhere to the following development standards.
+Welcome to ParkSafe! To ensure platform stability, accessible navigation, and high code quality across our Vue 3 frontend and Laravel backend, please adhere to the following development standards.
 
 ---
 
@@ -10,7 +10,7 @@ Welcome to Parkly! To ensure platform stability, accessible navigation, and high
 Direct DOM manipulation inside Vue-rendered components can conflict with Vue's virtual DOM reconciliation and patch pipeline:
 - **Forbidden**: `node.parentNode.removeChild(node.parentNode)` or `parentNode.removeChild(...)`.
 - **Reason**: Mistakenly targeting `document.head` or an already detached node throws a `NotFoundError`, which aborts Vue's unmount phase. When unmount is aborted, Vue Router updates the browser URL (via `history.pushState`), but the DOM view fails to swap, freezing the user on the previous page.
-- **Allowed**: Use `element?.remove()` guarded with `if (element) { ... }`, or use unique element IDs (e.g., `document.getElementById('parkly-faq-jsonld')?.remove()`). Run `npm run lint:dom` to audit your code.
+- **Allowed**: Use `element?.remove()` guarded with `if (element) { ... }`, or use unique element IDs (e.g., `document.getElementById('parksafe-faq-jsonld')?.remove()`). Run `npm run lint:dom` to audit your code.
 
 ### 1.2 Unmount Hook Hygiene (`onBeforeUnmount` / `onUnmounted`)
 Any component creating side effects MUST clean them up, wrapped defensively in `try / catch`:
@@ -28,7 +28,7 @@ Any component creating side effects MUST clean them up, wrapped defensively in `
 
 ---
 
-## 2. Parkly Product & Data Honesty Principles
+## 2. ParkSafe Product & Data Honesty Principles
 
 - **No False Claims**:
   - Availability is **operator-reported**, not real-time guaranteed.

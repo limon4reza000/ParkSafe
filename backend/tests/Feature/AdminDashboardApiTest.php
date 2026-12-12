@@ -56,7 +56,7 @@ class AdminDashboardApiTest extends TestCase
             'is_active' => false,
         ]);
 
-        Cache::put("parkly_facility_details_{$facility->id}", ['cached' => true], 600);
+        Cache::put("parksafe_facility_details_{$facility->id}", ['cached' => true], 600);
 
         $this->getJson('/api/v1/admin/overview')
             ->assertStatus(200)
@@ -67,7 +67,7 @@ class AdminDashboardApiTest extends TestCase
             ->assertStatus(200)
             ->assertJsonPath('data.is_active', true);
 
-        $this->assertFalse(Cache::has("parkly_facility_details_{$facility->id}"));
+        $this->assertFalse(Cache::has("parksafe_facility_details_{$facility->id}"));
         $this->assertDatabaseHas('audit_logs', [
             'user_id' => $admin->id,
             'action' => 'facility.verify',

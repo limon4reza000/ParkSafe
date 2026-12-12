@@ -11,10 +11,10 @@
           </div>
           <div class="hero-meta">
             <div class="hero-title-row">
-              <h1>{{ form.name || 'Parkly Admin' }}</h1>
+              <h1>{{ form.name || 'ParkSafe Admin' }}</h1>
               <span class="role-badge">Administrator</span>
             </div>
-            <p class="hero-email">{{ form.email || 'admin@parkly.bd' }}</p>
+            <p class="hero-email">{{ form.email || 'admin@parksafe.bd' }}</p>
             <div class="hero-chips">
               <span class="chip"><span class="dot-ok"></span> Active</span>
               <span class="chip">Full System Access</span>
@@ -56,7 +56,7 @@
             </label>
             <label class="field full">
               <span>Email Address</span>
-              <input v-model="form.email" type="email" required placeholder="admin@parkly.bd" />
+              <input v-model="form.email" type="email" required placeholder="admin@parksafe.bd" />
             </label>
             <div class="form-actions full">
               <button type="submit" class="btn-primary" :disabled="savingProfile">

@@ -60,7 +60,7 @@ onMounted(() => {
       <SectionHeader
         eyebrow="Coverage Hubs"
         title="Parking by neighbourhood"
-        subtitle="Parkly connects verified parking inventory across key metropolitan business, civic, and transit districts."
+        subtitle="ParkSafe connects verified parking inventory across key metropolitan business, civic, and transit districts."
       />
 
       <!-- Clean List Grid with Hairline Separators -->
@@ -107,7 +107,7 @@ onMounted(() => {
       <div class="dhaka-footer-note">
         <span class="note-pill">Dhaka Metro Focus</span>
         <p class="note-text">
-          Parkly is actively expanding across Dhaka District. Chittagong and Sylhet metropolitan areas are scheduled for future onboarding phases.
+          ParkSafe is actively expanding across Dhaka District. Chittagong and Sylhet metropolitan areas are scheduled for future onboarding phases.
         </p>
       </div>
     </div>

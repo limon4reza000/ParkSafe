@@ -16,7 +16,7 @@ const roadmapItems = [
   {
     phase: 'Phase 2 (Planned)',
     title: 'Dedicated Mobile Application',
-    desc: 'Native iOS & Android Parkly app with offline invoice storage and instant push updates.',
+    desc: 'Native iOS & Android ParkSafe app with offline invoice storage and instant push updates.',
     status: 'Planned',
   },
   {

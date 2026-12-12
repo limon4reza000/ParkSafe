@@ -48,7 +48,7 @@ function loadGoogleMaps() {
 }
 
 /**
- * Returns sensible default map options for the Parkly platform.
+ * Returns sensible default map options for the ParkSafe platform.
  * Consumer can spread & override as needed:
  *   `new google.maps.Map(el, { ...getMapOptions(), zoom: 18 })`
  *

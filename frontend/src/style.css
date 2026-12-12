@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Parkly Design System — Global Tokens & Baseline Styles
-   Product: Parkly — AI-Powered Parking Discovery and Booking Platform
+   ParkSafe Design System — Global Tokens & Baseline Styles
+   Product: ParkSafe — AI-Powered Parking Discovery and Booking Platform
    Brand: Teal + Navy | Modern Minimal
    ========================================================================== */
 
@@ -101,7 +101,7 @@
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
   --shadow-elevation: 0 12px 24px -4px rgba(15, 23, 42, 0.08);
 
-  /* Mastercard-inspired atmospheric shadows translated to Parkly */
+  /* Mastercard-inspired atmospheric shadows translated to ParkSafe */
   --shadow-nav-pill: 0 8px 30px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03);
   --shadow-halo: 0 24px 48px -12px rgba(15, 118, 110, 0.12), 0 12px 24px -8px rgba(15, 23, 42, 0.06);
   --shadow-card-elevated: 0 20px 40px -15px rgba(15, 23, 42, 0.07);
@@ -252,7 +252,7 @@ html {
 }
 
 #app :is(
-  .parkly-glass, .search-card-panel, .search-ai-card, .facility-card,
+  .parksafe-glass, .search-card-panel, .search-ai-card, .facility-card,
   .faq-frame-card, .coverage-table-card, .sample-invoice-mock, .stepper-box,
   .dashboard-mock-card, .panel-card, .rate-card, .availability-card,
   .about-strip-card, .access-card, .form-wrapper, .support-card, .info-card,
@@ -292,15 +292,15 @@ body {
 }
 
 /* Let the page background continue between sections */
-.parkly-app,
+.parksafe-app,
 .content-container,
-.parkly-homepage,
-.parkly-homepage > section,
+.parksafe-homepage,
+.parksafe-homepage > section,
 .admin-shell,
 .operator-app,
 .auth-viewport-wrapper,
 .details-page,
-.ask-parkly-page,
+.ask-parksafe-page,
 .reviews-page,
 .bk-page,
 .rv-page,
@@ -444,13 +444,13 @@ img, video, svg {
   }
 }
 
-#app :where(.content-container, .parkly-app, .operator-app, .operator-main, .operator-page-content) {
+#app :where(.content-container, .parksafe-app, .operator-app, .operator-main, .operator-page-content) {
   min-width: 0;
   max-width: 100%;
 }
 
 
 /* Opaque white across the entire light-mode homepage. */
-html:not([data-theme="dark"]) #app :is(.parkly-homepage, .parkly-homepage > section) {
+html:not([data-theme="dark"]) #app :is(.parksafe-homepage, .parksafe-homepage > section) {
   background-color: #fff !important;
 }

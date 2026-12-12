@@ -1,7 +1,7 @@
 <script setup>
 /**
  * AppButton Component
- * Reusable button for Parkly Design System.
+ * Reusable button for ParkSafe Design System.
  *
  * @prop {string} variant - 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'pill'
  * @prop {string} size - 'sm' | 'md' | 'lg'
@@ -50,7 +50,7 @@ defineEmits(['click'])
 <template>
   <button
     :type="type"
-    class="parkly-button"
+    class="parksafe-button"
     :class="[
       `variant-${variant}`,
       `size-${size}`,
@@ -74,7 +74,7 @@ defineEmits(['click'])
 </template>
 
 <style scoped>
-.parkly-button {
+.parksafe-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -96,20 +96,20 @@ defineEmits(['click'])
   text-decoration: none;
 }
 
-.parkly-button.is-pill {
+.parksafe-button.is-pill {
   border-radius: var(--radius-pill, 999px) !important;
 }
 
-.parkly-button:active:not(:disabled) {
+.parksafe-button:active:not(:disabled) {
   transform: scale(0.98);
 }
 
-.parkly-button.is-block {
+.parksafe-button.is-block {
   display: flex;
   width: 100%;
 }
 
-.parkly-button:disabled {
+.parksafe-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
   transform: none;

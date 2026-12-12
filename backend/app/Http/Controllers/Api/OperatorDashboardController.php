@@ -59,7 +59,7 @@ class OperatorDashboardController extends Controller
                     'completed' => (int) $bookingMetrics->completed,
                 ],
                 'verified_payments' => $verifiedPayments,
-                'commission_rate' => config('parkly.operator_commission_rate', 0.10),
+                'commission_rate' => config('parksafe.operator_commission_rate', 0.10),
             ],
         ]);
     }
@@ -81,7 +81,7 @@ class OperatorDashboardController extends Controller
 
         $gross = (float) $query->sum('total_amount');
         $count = (int) $query->count();
-        $rate = (float) config('parkly.operator_commission_rate', 0.10);
+        $rate = (float) config('parksafe.operator_commission_rate', 0.10);
         $commission = round($gross * $rate, 2);
         $netPayable = max(0, round($gross - $commission, 2));
 

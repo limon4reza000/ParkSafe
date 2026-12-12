@@ -10,7 +10,7 @@ const hasError = ref(false)
 const errorMessage = ref('')
 
 onErrorCaptured((err, instance, info) => {
-  console.error('[Parkly RouteErrorBoundary caught error]:', err, info)
+  console.error('[ParkSafe RouteErrorBoundary caught error]:', err, info)
   hasError.value = true
   errorMessage.value = err?.message || 'An unexpected navigation error occurred'
   return false // Stop error propagation to root

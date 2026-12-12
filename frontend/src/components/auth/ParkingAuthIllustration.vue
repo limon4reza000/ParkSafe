@@ -2,7 +2,7 @@
 /**
  * ParkingAuthIllustration.vue
  *
- * Premium Satellite-Style Aerial Parking Illustration for Parkly.
+ * Premium Satellite-Style Aerial Parking Illustration for ParkSafe.
  * Powered by Anime.js v4:
  *  - svg.createDrawable() for progressive navigation route drawing
  *  - svg.createMotionPath() for the vehicle moving along the SVG route
@@ -362,10 +362,10 @@ onBeforeUnmount(() => {
         <rect x="132" y="84" width="248" height="242" rx="4"
               fill="var(--color-lot-surface)" stroke="var(--color-lot-border)" stroke-width="1.5" />
 
-        <!-- Facility Label: PARKLY ZONE A (Enhanced contrast & readability) -->
+        <!-- Facility Label: PARKSAFE ZONE A (Enhanced contrast & readability) -->
         <text x="256" y="113"
               class="zone-header-label"
-              text-anchor="middle">PARKLY ZONE A</text>
+              text-anchor="middle">PARKSAFE ZONE A</text>
 
         <!-- Row A (Top bays: y=124 to y=194) -->
         <!-- Bay A1 (Empty) -->
@@ -491,7 +491,7 @@ onBeforeUnmount(() => {
             />
             <!-- Inner White Core -->
             <circle cx="12" cy="11.5" r="5.5" fill="#FFFFFF" />
-            <!-- Parkly P Monogram inside Pin -->
+            <!-- ParkSafe P Monogram inside Pin -->
             <text x="12" y="15"
                   fill="var(--color-primary)"
                   font-family="system-ui, -apple-system, sans-serif"
@@ -584,7 +584,7 @@ onBeforeUnmount(() => {
           <!-- Right Side Windows -->
           <path d="M -9 8 L 4 8 L 4 6.8 L -9 6.8 Z" fill="url(#windshieldGlass)" opacity="0.85" />
 
-          <!-- Center Roofline & Parkly Teal Accent Feature -->
+          <!-- Center Roofline & ParkSafe Teal Accent Feature -->
           <rect x="-8" y="-4.5" width="11" height="9" rx="2.5" fill="#0F172A" stroke="var(--color-primary)" stroke-width="0.75" />
           <circle cx="-2.5" cy="0" r="1.6" fill="var(--color-primary)" opacity="0.8" />
         </g>

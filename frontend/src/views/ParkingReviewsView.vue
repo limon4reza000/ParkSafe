@@ -18,7 +18,7 @@ const fallbackSamples = [
   { id: 's6', reviewer_name: 'Tariqul I.', rating: 5, time: '1 week ago', body: 'বাইক রাখার জন্য আলাদা ও নিরাপদ জায়গা আছে, রেটও রিজনেবল।' },
   { id: 's7', reviewer_name: 'Imran S.', rating: 3, time: '1 week ago', body: 'Location is great near main road, but exit ramp is slightly narrow during peak hours.' },
   { id: 's8', reviewer_name: 'Mehedi H.', rating: 5, time: '1 week ago', body: '24/7 access ta khub kaje lagse. Late night flight theke eshe smooth exit korte parlam.' },
-  { id: 's9', reviewer_name: 'Tasnim F.', rating: 4, time: '2 weeks ago', body: 'Clean bays and accurate slot count shown on Parkly.' },
+  { id: 's9', reviewer_name: 'Tasnim F.', rating: 4, time: '2 weeks ago', body: 'Clean bays and accurate slot count shown on ParkSafe.' },
   { id: 's10', reviewer_name: 'Rashed M.', rating: 5, time: '2 weeks ago', body: 'ঢাকার জ্যামে রাস্তায় গাড়ি না রেখে এখানে পার্ক করা অনেক সেফ।' },
 ]
 
@@ -77,7 +77,7 @@ onMounted(() => {
           <div class="rev-head">
             <div class="av2">{{ initials(rev.reviewer_name) }}</div>
             <div>
-              <strong>{{ rev.reviewer_name || 'Parkly Driver' }}</strong>
+              <strong>{{ rev.reviewer_name || 'ParkSafe Driver' }}</strong>
               <span class="meta-time"> · {{ rev.time || 'Recently' }}</span>
             </div>
             <span class="rev-rating">{{ rev.rating }} / 5</span>

@@ -1,5 +1,5 @@
 /**
- * Parkly Design System Tokens
+ * ParkSafe Design System Tokens
  * Reference constants for JavaScript/Vue usage where CSS variables are not directly applicable.
  */
 export const tokens = {

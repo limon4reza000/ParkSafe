@@ -18,4 +18,4 @@ Artisan::command('inspire', function () {
                 $booking->user->notify(new \App\Notifications\CheckInReminderNotification($booking));
             }
         });
-})->everyTenMinutes()->name('parkly-checkin-reminders')->withoutOverlapping();
+})->everyTenMinutes()->name('parksafe-checkin-reminders')->withoutOverlapping();

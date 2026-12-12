@@ -29,7 +29,7 @@ class ParkingFacilityController extends Controller
         $search = $request->query('q');
 
         if ($lat === null && $lng === null && !$vehicleType && !$search) {
-            $cached = \Illuminate\Support\Facades\Cache::remember('parkly_facilities_default_v1', 30, function () {
+            $cached = \Illuminate\Support\Facades\Cache::remember('parksafe_facilities_default_v1', 30, function () {
                 return ParkingFacility::query()
                     ->where('is_active', true)
                     ->with(['location', 'vehicleRates.vehicleType', 'availabilities.vehicleType'])
@@ -101,7 +101,7 @@ class ParkingFacilityController extends Controller
      */
     public function show($id): JsonResponse
     {
-        $cacheKey = "parkly_facility_details_{$id}";
+        $cacheKey = "parksafe_facility_details_{$id}";
         $facility = Cache::remember($cacheKey, 30, function () use ($id) {
             return ParkingFacility::with([
                 'location',

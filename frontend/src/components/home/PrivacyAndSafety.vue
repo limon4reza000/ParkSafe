@@ -88,12 +88,12 @@ const safetyPillars = [
     to: '/privacy',
     image: '/images/policies/policy-payment.jpg',
     title: 'Zero Card Storage',
-    desc: 'Parkly never stores card numbers or MFS PINs. Payments run through SSLCOMMERZ tokenized checkout.',
+    desc: 'ParkSafe never stores card numbers or MFS PINs. Payments run through SSLCOMMERZ tokenized checkout.',
   },
   {
     type: 'ai',
     badge: `${totalHubs} Verified Hubs`,
-    to: '/ask-parkly',
+    to: '/ask-parksafe',
     image: '/images/policies/policy-ai.jpg',
     title: 'Grounded & Bound AI',
     desc: `Our AI only parses your area, vehicle, and duration, then matches against our ${totalHubs} real Dhaka hubs — it never invents prices.`,
@@ -115,7 +115,7 @@ const safetyPillars = [
       <SectionHeader
         eyebrow="Privacy & Integrity"
         title="Your location, payment and privacy"
-        subtitle="See how Parkly protects your location, payments, and data — with honest real-world garage reporting."
+        subtitle="See how ParkSafe protects your location, payments, and data — with honest real-world garage reporting."
       />
 
       <div class="pillars-grid">

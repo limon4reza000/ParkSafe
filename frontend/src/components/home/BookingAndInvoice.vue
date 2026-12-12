@@ -80,7 +80,7 @@ const currentStepId = 'confirmed'
           <div class="sample-invoice-mock" aria-label="Sample invoice preview">
             <div class="inv-head">
               <div class="inv-brand-row">
-                <span class="inv-brand">PARKLY PASS</span>
+                <span class="inv-brand">PARKSAFE PASS</span>
                 <span class="inv-badge">Sample Invoice</span>
               </div>
               <span class="inv-id">PKLY-2026-8941</span>

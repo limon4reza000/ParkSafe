@@ -1,6 +1,6 @@
-# Parkly - Product Requirements Document (PRD)
+# ParkSafe - Product Requirements Document (PRD)
 
-**Product:** Parkly: An AI-Powered Parking Discovery and Booking Platform  
+**Product:** ParkSafe: An AI-Powered Parking Discovery and Booking Platform  
 **Document type:** Product Requirements Document  
 **Version:** 1.0  
 **Status:** Draft for team review  
@@ -13,11 +13,11 @@
 
 ## 1. Product Overview
 
-Parkly is a web-based platform that helps drivers discover nearby registered parking facilities, review their recorded availability and prices, choose a vehicle type and parking duration, book a suitable space, make an online payment in the prototype flow, and receive a digital booking confirmation or invoice. The invoice and booking details can be presented to parking staff for verification before entry.
+ParkSafe is a web-based platform that helps drivers discover nearby registered parking facilities, review their recorded availability and prices, choose a vehicle type and parking duration, book a suitable space, make an online payment in the prototype flow, and receive a digital booking confirmation or invoice. The invoice and booking details can be presented to parking staff for verification before entry.
 
-Parkly will provide two ways to specify a search location: current GPS location, with the user's permission, or manual location selection. Manual selection should support Division, District, Thana, and Area where applicable. Parking facilities will be shown in a map and result list, with nearby suitable options prioritized and up to five results targeted for the initial display.
+ParkSafe will provide two ways to specify a search location: current GPS location, with the user's permission, or manual location selection. Manual selection should support Division, District, Thana, and Area where applicable. Parking facilities will be shown in a map and result list, with nearby suitable options prioritized and up to five results targeted for the initial display.
 
-The AI component will use the Google Gemini API to interpret parking requests written in natural language. It will extract requirements such as location, vehicle type, budget, and duration. The application will then match those requirements against actual parking records stored in Parkly's database. AI is not the source of parking availability or price information.
+The AI component will use the Google Gemini API to interpret parking requests written in natural language. It will extract requirements such as location, vehicle type, budget, and duration. The application will then match those requirements against actual parking records stored in ParkSafe's database. AI is not the source of parking availability or price information.
 
 Authorized administrators or participating parking operators maintain facility details, prices, and reported availability. The prototype will not use cameras, CCTV analytics, sensors, automatic gate hardware, or a custom-trained machine-learning model.
 
@@ -117,7 +117,7 @@ A person at the parking facility who checks the digital invoice and booking deta
 
 ### 7.1 Driver Search and Booking Journey
 
-1. The visitor opens Parkly.
+1. The visitor opens ParkSafe.
 2. The visitor allows GPS access or manually selects a location.
 3. The system searches registered parking records and shows nearby facilities on a map and in a result list.
 4. The visitor may use ordinary location input or describe the need in natural language.
@@ -127,7 +127,7 @@ A person at the parking facility who checks the digital invoice and booking deta
 8. The application validates recorded availability before proceeding.
 9. The visitor supplies the required booking details and confirms the booking/payment flow.
 10. The payment provider or sandbox returns a payment result.
-11. After payment is confirmed, Parkly saves/updates the booking state and creates a digital confirmation/invoice.
+11. After payment is confirmed, ParkSafe saves/updates the booking state and creates a digital confirmation/invoice.
 12. The visitor presents the invoice and booking details to parking staff for verification before entry.
 
 ### 7.2 Administrator / Operator Journey
@@ -147,10 +147,10 @@ Priority definitions: **P0** = core requirement for a working prototype; **P1** 
 ### F-01: Landing Page and Public Entry
 
 **Priority:** P0  
-**Purpose:** Introduce Parkly and provide a clear entry point to parking search.
+**Purpose:** Introduce ParkSafe and provide a clear entry point to parking search.
 
 **Requirements:**
-- Present the Parkly identity and explain that the platform supports parking discovery and booking.
+- Present the ParkSafe identity and explain that the platform supports parking discovery and booking.
 - Provide a clear way to start a parking search.
 - Provide access to the location search and map/list results.
 - Use a responsive layout on desktop and mobile browsers.
@@ -178,7 +178,7 @@ Priority definitions: **P0** = core requirement for a working prototype; **P1** 
 **Acceptance criteria:**
 - When permission is granted and location is available, the system can use it as the search center.
 - When permission is denied, unavailable, or times out, the user can continue with manual location selection.
-- Results only claim recorded availability when the relevant Parkly record contains it.
+- Results only claim recorded availability when the relevant ParkSafe record contains it.
 
 **Error / empty states:** Explain permission denial or unavailable location in plain language. Do not keep prompting repeatedly after the user declines.
 
@@ -206,7 +206,7 @@ Priority definitions: **P0** = core requirement for a working prototype; **P1** 
 **Purpose:** Present nearby registered facilities in a way that supports comparison.
 
 **Requirements:**
-- Retrieve registered parking facilities from Parkly's database.
+- Retrieve registered parking facilities from ParkSafe's database.
 - Display matching facilities in a list and display their locations on a map when coordinates are available.
 - Prioritize nearby suitable options.
 - Aim to show up to five suitable results initially, as stated in the proposal.
@@ -284,7 +284,7 @@ Priority definitions: **P0** = core requirement for a working prototype; **P1** 
 
 **Requirements:**
 - Allow an authorized administrator or participating operator to update reported available spaces when spaces become occupied or free.
-- Store availability in Parkly's database and use the most recent saved record for search and booking validation.
+- Store availability in ParkSafe's database and use the most recent saved record for search and booking validation.
 - Validate availability before confirming a booking.
 - Update the recorded availability/booking state after a confirmed booking according to the chosen data model.
 - Identify missing or outdated availability rather than implying real-time detection.
@@ -296,7 +296,7 @@ Priority definitions: **P0** = core requirement for a working prototype; **P1** 
 - A booking cannot exceed the recorded capacity according to the selected availability model.
 - Unavailable or stale records are communicated transparently.
 
-**Important design decision:** Decide whether Parkly tracks a count of available spaces per facility/vehicle category or individually identified physical bays. The proposal does not settle this. For a three-month prototype, a count-based model may be simpler, but the team must choose and document it before database implementation.
+**Important design decision:** Decide whether ParkSafe tracks a count of available spaces per facility/vehicle category or individually identified physical bays. The proposal does not settle this. For a three-month prototype, a count-based model may be simpler, but the team must choose and document it before database implementation.
 
 ### F-09: Booking Creation and Validation
 
@@ -329,7 +329,7 @@ Priority definitions: **P0** = core requirement for a working prototype; **P1** 
 - Create a payment reference associated with the booking.
 - Treat server-verified provider/sandbox confirmation as the payment result; do not mark payment as successful based solely on a frontend redirect.
 - Store the payment status/reference needed for booking history and invoice generation.
-- Do not store raw payment credentials or sensitive card information in Parkly.
+- Do not store raw payment credentials or sensitive card information in ParkSafe.
 - If sandbox integration is blocked, document the limitation and implement a clearly labelled mock/demo payment result only if the supervisor approves it.
 
 **Acceptance criteria:**
@@ -363,7 +363,7 @@ Priority definitions: **P0** = core requirement for a working prototype; **P1** 
 
 **Requirements:**
 - The visitor presents the invoice and booking details to parking staff.
-- Staff check the presented booking reference/details against Parkly's booking record before allowing entry.
+- Staff check the presented booking reference/details against ParkSafe's booking record before allowing entry.
 - The project must provide a practical way to perform this check during the demo, such as an authorized booking lookup view. The exact screen/role must be confirmed by the team.
 - QR scanning and a separate parking-staff login are not mandatory in the current proposal.
 - The current project does not automate entry gates.
@@ -398,7 +398,7 @@ Priority definitions: **P0** = core requirement for a working prototype; **P1** 
 - Allow an authorized administrator to create and update registered parking facility records.
 - Maintain facility name, location/address/coordinates where available, supported vehicle types, pricing information, and relevant availability fields.
 - Validate required fields and prevent incomplete facility records from appearing as fully bookable.
-- Use the database as the source for Parkly's registered facility list.
+- Use the database as the source for ParkSafe's registered facility list.
 
 **Acceptance criteria:**
 - A valid new facility can be saved and retrieved by search.
@@ -478,7 +478,7 @@ Priority definitions: **P0** = core requirement for a working prototype; **P1** 
 ### F-19: Database-Grounded AI Recommendations
 
 **Priority:** P0 for the proposed AI requirement  
-**Purpose:** Recommend suitable registered facilities based on the request and actual Parkly data.
+**Purpose:** Recommend suitable registered facilities based on the request and actual ParkSafe data.
 
 **Requirements:**
 - Retrieve relevant registered parking records and match them against the requirements extracted by Gemini.
@@ -490,7 +490,7 @@ Priority definitions: **P0** = core requirement for a working prototype; **P1** 
 - AI does not calculate payment, confirm bookings, or alter database availability by itself.
 
 **Acceptance criteria:**
-- Every recommendation corresponds to an actual facility returned from Parkly's database.
+- Every recommendation corresponds to an actual facility returned from ParkSafe's database.
 - Displayed price and availability trace back to stored records.
 - Unsupported or absent records are not invented in the AI answer.
 - A no-match case is handled transparently.
@@ -513,7 +513,7 @@ Priority definitions: **P0** = core requirement for a working prototype; **P1** 
 
 ## 9. Business Rules
 
-1. Only registered parking facilities in Parkly's database can be returned as bookable Parkly facilities.
+1. Only registered parking facilities in ParkSafe's database can be returned as bookable ParkSafe facilities.
 2. Map/place information helps locate facilities but does not establish slot availability.
 3. Reported availability is maintained by authorized administrators/operators.
 4. The backend is authoritative for price calculation and booking validation.
@@ -806,7 +806,7 @@ A feature is done when:
 - Loading, validation, empty, and error states are covered.
 - The feature has been tested locally with valid and invalid scenarios.
 - It does not expose secrets or bypass backend authorization.
-- It is integrated with the related Parkly flows.
+- It is integrated with the related ParkSafe flows.
 - The team has reviewed the change and updated relevant documentation.
 
 The overall prototype is done when the priority P0 flows can be demonstrated end-to-end with seeded registered parking records, administrator-managed availability, database-grounded AI recommendations, booking validation, and digital confirmation. Sandbox payment should be integrated if access and schedule allow, with any limitation documented honestly.
@@ -825,4 +825,4 @@ These links are carried forward from the project proposal. Check current setup i
 
 ---
 
-**Document note:** This PRD expands the uploaded Parkly project proposal into implementable feature requirements. Items explicitly marked as open questions or implementation suggestions are not settled requirements from the proposal and should be approved by the project team/supervisor before development.
+**Document note:** This PRD expands the uploaded ParkSafe project proposal into implementable feature requirements. Items explicitly marked as open questions or implementation suggestions are not settled requirements from the proposal and should be approved by the project team/supervisor before development.

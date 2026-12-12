@@ -7,8 +7,8 @@
       <div class="scan-beam" aria-hidden="true"></div>
       <div class="visual-scrim" aria-hidden="true"></div>
       <div class="visual-logo">
-        <img :src="logoUrl" alt="Parkly" class="panel-logo" />
-        <span class="panel-brand">Parkly</span>
+        <img :src="logoUrl" alt="ParkSafe" class="panel-logo" />
+        <span class="panel-brand">ParkSafe</span>
       </div>
     </div>
 
@@ -30,7 +30,7 @@
               type="email"
               name="email"
               required
-              placeholder="admin@parkly.bd"
+              placeholder="admin@parksafe.bd"
               autocomplete="email"
             />
           </label>
@@ -72,7 +72,7 @@
         </form>
 
         <div class="login-footer">
-          <router-link to="/">← Return to Parkly</router-link>
+          <router-link to="/">← Return to ParkSafe</router-link>
         </div>
       </div>
     </div>

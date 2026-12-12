@@ -29,14 +29,14 @@ use Illuminate\Support\Facades\Route;
 Route::get('/health', function () {
     return response()->json([
         'success' => true,
-        'message' => 'Parkly API is running successfully.',
+        'message' => 'ParkSafe API is running successfully.',
     ]);
 });
 
 Route::get('/health-check', function () {
     return response()->json([
         'status' => 'healthy',
-        'platform' => 'Parkly API',
+        'platform' => 'ParkSafe API',
     ]);
 });
 

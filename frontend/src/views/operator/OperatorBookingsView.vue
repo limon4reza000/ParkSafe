@@ -351,7 +351,7 @@ onMounted(() => {
   gap: 12px;
 }
 
-.filter-controls :deep(.parkly-input-group) {
+.filter-controls :deep(.parksafe-input-group) {
   min-width: 0;
 }
 
@@ -403,12 +403,12 @@ onMounted(() => {
   background: var(--color-surface);
 }
 
-.search-box > .parkly-sprite-icon {
+.search-box > .parksafe-sprite-icon {
   width: 16px;
   color: var(--color-text-muted);
 }
 
-.search-box :deep(.parkly-input-group) {
+.search-box :deep(.parksafe-input-group) {
   flex: 1;
 }
 
@@ -541,7 +541,7 @@ td > strong {
   text-align: center;
 }
 
-.empty-bookings .parkly-sprite-icon {
+.empty-bookings .parksafe-sprite-icon {
   width: 23px;
   margin-bottom: 4px;
   color: var(--color-primary);
@@ -571,7 +571,7 @@ td > strong {
   gap: 8px;
 }
 
-.pagination-row :deep(.parkly-button) {
+.pagination-row :deep(.parksafe-button) {
   font-size: 10px;
 }
 
@@ -599,7 +599,7 @@ td > strong {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .filter-controls :deep(.parkly-button) {
+  .filter-controls :deep(.parksafe-button) {
     align-self: end;
   }
 }
@@ -617,7 +617,7 @@ td > strong {
     grid-template-columns: 1fr 1fr;
   }
 
-  .filter-controls :deep(.parkly-button) {
+  .filter-controls :deep(.parksafe-button) {
     grid-column: 1 / -1;
     justify-self: stretch;
   }

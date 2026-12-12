@@ -1,12 +1,12 @@
 /**
- * Parkly Real-Time AI Service
+ * ParkSafe Real-Time AI Service
  *
  * Combines high-quota free LLM APIs:
  * 1. Groq API (llama-3.3-70b-versatile — 14,400 req/day free) if VITE_GROQ_API_KEY is set
  * 2. Google Gemini API (gemini-2.0-flash — 1,500 req/day free) if VITE_GEMINI_API_KEY is set
  * 3. Pollinations OpenAI-compatible endpoint (100% free, zero API key required) as automatic real-LLM fallback
  *
- * Grounded strictly in Parkly's 108 real Dhaka parking facilities.
+ * Grounded strictly in ParkSafe's 108 real Dhaka parking facilities.
  */
 import { dhakaFacilities } from '../data/dhakaFacilities'
 
@@ -89,14 +89,14 @@ function buildSystemPrompt(matched, matchedZone, isBroadAreaOnly) {
             `- [ID:${f.id}] ${f.name} | Address: ${f.address_text} | Car Rate: ৳${f.vehicle_rates?.[0]?.rate_amount || 50}/hr | Reported Available Slots: ${f.availabilities?.[0]?.available_slots ?? 'N/A'}`
         )
         .join('\n')
-    : 'No specific facility matched yet; Parkly covers 108 real Dhaka hubs across Gulshan, Banani, Dhanmondi, Mirpur, Uttara, Motijheel, Tejgaon, Badda, Shahbagh, Mohammadpur, and Khilgaon.'
+    : 'No specific facility matched yet; ParkSafe covers 108 real Dhaka hubs across Gulshan, Banani, Dhanmondi, Mirpur, Uttara, Motijheel, Tejgaon, Badda, Shahbagh, Mohammadpur, and Khilgaon.'
 
-  return `You are "Ask Parkly", a friendly, natural, smart AI parking assistant in Dhaka (like ChatGPT/Gemini).
+  return `You are "Ask ParkSafe", a friendly, natural, smart AI parking assistant in Dhaka (like ChatGPT/Gemini).
 Rules:
 1. Talk naturally in the exact same language/tone the user uses (natural Bangla, Banglish, or English).
 2. Avoid raw Markdown symbols such as **, ###, ---, decorative stars, or excessive bullet points. Never use dashes between sentences or phrases. Prefer clean paragraphs and simple numbered lists only when necessary.
 3. Understand Bangla numbers (১, ২, ১১, ২৭) and English numbers equally.
-3. Ground your parking facts strictly in Parkly's 108 real Dhaka hubs below. Never invent fake prices or garages.
+3. Ground your parking facts strictly in ParkSafe's 108 real Dhaka hubs below. Never invent fake prices or garages.
 4. ${
     isBroadAreaOnly
       ? `The user mentioned a broad area ("${matchedZone}") where multiple parking hubs exist. Naturally ask them which specific road number or landmark they are near so you can give the closest spot.`
@@ -290,7 +290,7 @@ async function executeCostOptimalFailover({ apiMessages, systemPrompt, history, 
   return null
 }
 
-export async function sendAskParklyMessage(history) {
+export async function sendAskParkSafeMessage(history) {
   const lastUserMsg = [...history].reverse().find((m) => m.role === 'user')?.content || ''
   const combinedContextText = history
     .filter((m) => m.role === 'user')

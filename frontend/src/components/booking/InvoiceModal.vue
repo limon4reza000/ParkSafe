@@ -46,7 +46,7 @@ function printInvoice() {
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>Parkly Tax Invoice - ${invoiceNo}</title>
+  <title>ParkSafe Tax Invoice - ${invoiceNo}</title>
   <style>
     @page { size: A4; margin: 12mm; }
     * { box-sizing: border-box; }
@@ -212,10 +212,10 @@ function printInvoice() {
           <div class="inv-brand">
             <div class="brand-logo">
               <span class="logo-circle">P</span>
-              <span class="logo-name">Parkly</span>
+              <span class="logo-name">ParkSafe</span>
             </div>
-            <p class="company-sub">Parkly Technologies BD Ltd. &bull; Smart Mobility Platform</p>
-            <p class="company-contact">support@parkly.com.bd | +880 1700-000000 | BIN: 004829104-0102</p>
+            <p class="company-sub">ParkSafe Technologies BD Ltd. &bull; Smart Mobility Platform</p>
+            <p class="company-contact">support@parksafe.com.bd | +880 1700-000000 | BIN: 004829104-0102</p>
           </div>
 
           <div class="inv-meta">
@@ -263,7 +263,7 @@ function printInvoice() {
 
           <div class="qr-verify-box">
             <img
-              :src="`https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(booking?.booking_reference || 'PARKLY-INV')}&color=0f172a`"
+              :src="`https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(booking?.booking_reference || 'PARKSAFE-INV')}&color=0f172a`"
               alt="Invoice QR"
             />
             <span>E-INVOICE QR</span>
@@ -337,7 +337,7 @@ function printInvoice() {
             </div>
             <div class="auth-stamp">
               <div class="stamp-circle">
-                <span>PARKLY</span>
+                <span>PARKSAFE</span>
                 <span class="stamp-small">VERIFIED</span>
               </div>
             </div>
@@ -368,11 +368,11 @@ function printInvoice() {
         <!-- Terms & Footer -->
         <footer class="inv-footer">
           <p class="terms-note">
-            * This is a computer-generated official commercial tax invoice issued by Parkly Technologies BD Ltd.
-            Present your Digital Parking Pass QR code at the facility entrance barrier. For cancellations or support, contact support@parkly.com.bd at least 1 hour before scheduled entry.
+            * This is a computer-generated official commercial tax invoice issued by ParkSafe Technologies BD Ltd.
+            Present your Digital Parking Pass QR code at the facility entrance barrier. For cancellations or support, contact support@parksafe.com.bd at least 1 hour before scheduled entry.
           </p>
           <div class="footer-sign">
-            <span>Parkly Bangladesh &bull; Official Digital Tax Receipt</span>
+            <span>ParkSafe Bangladesh &bull; Official Digital Tax Receipt</span>
           </div>
         </footer>
       </div>

@@ -3,7 +3,7 @@
  * ResetPasswordView Component
  * Route: /reset-password?token=...&email=...
  * Heading: "Reset Password"
- * Subtitle: "Choose a strong password to protect your Parkly account."
+ * Subtitle: "Choose a strong password to protect your ParkSafe account."
  */
 import { ref, reactive, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -122,7 +122,7 @@ async function handleResetPassword() {
 <template>
   <AuthCard
     title="Reset Password"
-    subtitle="Choose a strong password to protect your Parkly account."
+    subtitle="Choose a strong password to protect your ParkSafe account."
   >
     <!-- General Error Banner -->
     <div v-if="errors.general" class="error-alert" role="alert">

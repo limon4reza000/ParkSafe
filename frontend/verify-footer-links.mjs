@@ -1,5 +1,5 @@
 /**
- * Automated Link & Content Integrity Verification Test for Parkly Footer
+ * Automated Link & Content Integrity Verification Test for ParkSafe Footer
  * Verifies:
  * 1. Zero dead links / zero empty '#' placeholders in footer config.
  * 2. Every footer target corresponds to a registered Vue route or valid DOM ID.
@@ -17,7 +17,7 @@ const footerConfigPath = path.resolve(__dirname, 'src/config/footer.js')
 const routerIndexPath = path.resolve(__dirname, 'src/router/index.js')
 const siteFooterPath = path.resolve(__dirname, 'src/components/layout/SiteFooter.vue')
 
-console.log('--- PARKLY FOOTER INTEGRITY AUDIT ---')
+console.log('--- PARKSAFE FOOTER INTEGRITY AUDIT ---')
 
 // 1. Check footer config content
 const footerConfigContent = fs.readFileSync(footerConfigPath, 'utf8')

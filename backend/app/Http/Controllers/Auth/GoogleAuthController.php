@@ -113,7 +113,7 @@ class GoogleAuthController extends Controller
                 }
 
                 // Case C: New Google user
-                $name = $googleUser->getName() ?: (explode('@', $email)[0] ?: 'Parkly User');
+                $name = $googleUser->getName() ?: (explode('@', $email)[0] ?: 'ParkSafe User');
 
                 $newUser = new User([
                     'name' => $name,

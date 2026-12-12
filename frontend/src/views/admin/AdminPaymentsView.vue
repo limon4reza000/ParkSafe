@@ -57,7 +57,7 @@ const exportCsv = () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'parkly-payments.csv';
+  a.download = 'parksafe-payments.csv';
   a.click();
   URL.revokeObjectURL(url);
 };

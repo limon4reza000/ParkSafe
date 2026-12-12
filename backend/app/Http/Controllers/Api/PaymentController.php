@@ -7,7 +7,7 @@ use App\Models\AdminNotification;
 use App\Models\Booking;
 use App\Models\Invoice;
 use App\Models\Payment;
-use App\Notifications\ParklyEventNotification;
+use App\Notifications\ParkSafeEventNotification;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -497,8 +497,8 @@ class PaymentController extends Controller
                 'success_url'      => "{$baseUrl}/api/v1/payments/sslcommerz/success",
                 'fail_url'         => "{$baseUrl}/api/v1/payments/sslcommerz/fail",
                 'cancel_url'       => "{$baseUrl}/api/v1/payments/sslcommerz/cancel",
-                'cus_name'         => $booking->customer_name ?: 'Parkly Driver',
-                'cus_email'        => $booking->customer_email ?: 'driver@parkly.bd',
+                'cus_name'         => $booking->customer_name ?: 'ParkSafe Driver',
+                'cus_email'        => $booking->customer_email ?: 'driver@parksafe.bd',
                 'cus_add1'         => 'Dhaka',
                 'cus_city'         => 'Dhaka',
                 'cus_country'      => 'Bangladesh',
@@ -514,7 +514,7 @@ class PaymentController extends Controller
                 return (string) $json['GatewayPageURL'];
             }
         } catch (\Throwable) {
-            // Fall back smoothly to built-in Parkly Sandbox OTP gateway
+            // Fall back smoothly to built-in ParkSafe Sandbox OTP gateway
         }
         return null;
     }
@@ -525,7 +525,7 @@ class PaymentController extends Controller
 
         try {
             if ($booking->user) {
-                $booking->user->notify(new ParklyEventNotification(
+                $booking->user->notify(new ParkSafeEventNotification(
                     'booking_confirmed',
                     'Booking Confirmed & Paid',
                     "Your booking #{$booking->booking_reference} at {$facilityName} (৳{$payment->amount}) is confirmed.",

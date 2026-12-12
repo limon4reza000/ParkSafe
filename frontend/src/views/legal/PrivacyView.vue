@@ -2,8 +2,8 @@
 /**
  * PrivacyView Component
  * Route: /privacy
- * Professional Privacy Policy for Parkly Parking Platform.
- * Matches Parkly design system tokens, typography, and dark/light theme.
+ * Professional Privacy Policy for ParkSafe Parking Platform.
+ * Matches ParkSafe design system tokens, typography, and dark/light theme.
  */
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
@@ -65,7 +65,7 @@ onUnmounted(() => {
         </div>
         <h1 class="header-title">Privacy Policy</h1>
         <p class="header-lead">
-          We believe mobility privacy is fundamental. This policy outlines how Parkly collects, encrypts, and safeguards your personal data, vehicle telemetry, and payment information.
+          We believe mobility privacy is fundamental. This policy outlines how ParkSafe collects, encrypts, and safeguards your personal data, vehicle telemetry, and payment information.
         </p>
         <div class="header-meta">
           <span class="meta-item">Effective: {{ lastUpdated }}</span>
@@ -106,7 +106,7 @@ onUnmounted(() => {
               </svg>
               <span>Terms of Service</span>
             </router-link>
-            <a href="mailto:privacy@parkly.com" class="sidebar-btn">
+            <a href="mailto:privacy@parksafe.com" class="sidebar-btn">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                 <polyline points="22,6 12,13 2,6"/>
@@ -123,10 +123,10 @@ onUnmounted(() => {
         <section id="overview" class="doc-section">
           <h2>1. Privacy Commitment & Scope</h2>
           <p>
-            At Parkly ("we", "us", or "our"), safeguarding your personal details and vehicle telemetry is central to our mission of delivering seamless smart urban mobility. This Privacy Policy applies to personal data collected across the Parkly platform, mobile applications, parking partner gate systems, and customer support channels.
+            At ParkSafe ("we", "us", or "our"), safeguarding your personal details and vehicle telemetry is central to our mission of delivering seamless smart urban mobility. This Privacy Policy applies to personal data collected across the ParkSafe platform, mobile applications, parking partner gate systems, and customer support channels.
           </p>
           <div class="highlight-box">
-            <strong>Key Guarantee:</strong> Parkly never sells your personal identity, license plate records, or GPS trip histories to data brokers, ad networks, or unauthorized third parties.
+            <strong>Key Guarantee:</strong> ParkSafe never sells your personal identity, license plate records, or GPS trip histories to data brokers, ad networks, or unauthorized third parties.
           </div>
         </section>
 
@@ -139,7 +139,7 @@ onUnmounted(() => {
           <ul>
             <li><strong>Account Profile:</strong> Full name, verified email address, phone number, hashed password credentials, and avatar preferences.</li>
             <li><strong>Vehicle Identifiers:</strong> License plate number, vehicle class (sedan, SUV, EV, motorcycle), and EV charging connector requirements.</li>
-            <li><strong>Financial & Transaction Data:</strong> Payment card token (handled securely by PCI-DSS Level 1 compliant processors), digital wallet identifiers, billing history, and session receipts. We never store raw credit card numbers on Parkly servers.</li>
+            <li><strong>Financial & Transaction Data:</strong> Payment card token (handled securely by PCI-DSS Level 1 compliant processors), digital wallet identifiers, billing history, and session receipts. We never store raw credit card numbers on ParkSafe servers.</li>
             <li><strong>Device & Technical Telemetry:</strong> IP address, browser type, operating system, and crash reports.</li>
           </ul>
         </section>
@@ -204,7 +204,7 @@ onUnmounted(() => {
         <section id="telemetry" class="doc-section">
           <h2>5. Location & ANPR Telemetry</h2>
           <p>
-            When utilizing location-based garage discovery, Parkly accesses precise GPS coordinates only with your explicit browser or OS permission. We use geolocation exclusively to calculate distance, driving duration, and nearby available capacity.
+            When utilizing location-based garage discovery, ParkSafe accesses precise GPS coordinates only with your explicit browser or OS permission. We use geolocation exclusively to calculate distance, driving duration, and nearby available capacity.
           </p>
           <p>
             Partner garages equipped with Automatic Number Plate Recognition (ANPR) cameras scan plates at ingress and egress points solely to trigger barrier arms and compute exact stay durations. Plate images captured by gate cameras are automatically deleted or scrubbed after transaction settlement.
@@ -215,7 +215,7 @@ onUnmounted(() => {
         <section id="security" class="doc-section">
           <h2>6. Data Security & Storage</h2>
           <p>
-            Parkly implements industry-leading defense-in-depth security measures to protect your information:
+            ParkSafe implements industry-leading defense-in-depth security measures to protect your information:
           </p>
           <ul>
             <li><strong>Encryption in Transit:</strong> 256-bit TLS 1.3 encryption across all website and API communications.</li>
@@ -242,7 +242,7 @@ onUnmounted(() => {
         <section id="rights" class="doc-section">
           <h2>8. Your Rights & Choices</h2>
           <p>
-            Regardless of your jurisdiction, Parkly grants comprehensive control over your personal data:
+            Regardless of your jurisdiction, ParkSafe grants comprehensive control over your personal data:
           </p>
           <ul>
             <li><strong>Access & Portability:</strong> View your complete booking history and export your profile data in machine-readable JSON format.</li>
@@ -256,7 +256,7 @@ onUnmounted(() => {
         <section id="cookies" class="doc-section">
           <h2>9. Cookies & Tracking Technologies</h2>
           <p>
-            Parkly utilizes minimal cookies and browser local storage strictly necessary for authentication tokens, theme preferences (light/dark mode), and active reservation session state. We do not use intrusive third-party cross-site advertising tracking cookies.
+            ParkSafe utilizes minimal cookies and browser local storage strictly necessary for authentication tokens, theme preferences (light/dark mode), and active reservation session state. We do not use intrusive third-party cross-site advertising tracking cookies.
           </p>
         </section>
 
@@ -267,12 +267,12 @@ onUnmounted(() => {
             If you have questions regarding this Privacy Policy, wish to exercise your data subject rights, or have a security inquiry, please contact our designated Data Protection Officer (DPO):
           </p>
           <div class="contact-card">
-            <h3>Parkly Privacy & Data Protection Office</h3>
+            <h3>ParkSafe Privacy & Data Protection Office</h3>
             <p>Our dedicated compliance team reviews and responds to all privacy inquiries within 48 business hours.</p>
             <div class="contact-details">
-              <span><strong>Privacy Inquiries:</strong> privacy@parkly.com</span>
-              <span><strong>Data Protection Officer:</strong> dpo@parkly.com</span>
-              <span><strong>Physical Address:</strong> Parkly Technologies Inc., Level 8, Plot 42, Gulshan Avenue, Dhaka 1212, Bangladesh</span>
+              <span><strong>Privacy Inquiries:</strong> privacy@parksafe.com</span>
+              <span><strong>Data Protection Officer:</strong> dpo@parksafe.com</span>
+              <span><strong>Physical Address:</strong> ParkSafe Technologies Inc., Level 8, Plot 42, Gulshan Avenue, Dhaka 1212, Bangladesh</span>
             </div>
           </div>
         </section>

@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 /**
- * Centralized Axios API instance for Parkly.
+ * Centralized Axios API instance for ParkSafe.
  * Configured for Laravel Sanctum SPA authentication.
  */
 const AUTH_TOKEN_KEY = 'parkly_auth_token'

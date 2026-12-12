@@ -1,13 +1,13 @@
 <script setup>
 /**
- * ParklyChatInterface — Redesigned Ask Parkly AI Chat Interface
- * Matches the reference visual specification with Direct Search / Ask Parkly AI tabs,
+ * ParkSafeChatInterface — Redesigned Ask ParkSafe AI Chat Interface
+ * Matches the reference visual specification with Direct Search / Ask ParkSafe AI tabs,
  * assistant & user bubbles with timestamps, quick-action chips, voice input,
  * language selector, image attachment, and real browser geolocation (Send My Location).
  */
 import { ref, nextTick, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
-import { sendAskParklyMessage } from '../../services/parklyAiService'
+import { sendAskParkSafeMessage } from '../../services/parksafeAiService'
 import { dhakaFacilities } from '../../data/dhakaFacilities'
 import { useSearchFiltersStore } from '../../stores/searchFilters'
 import { useParkingStore } from '../../stores/parking'
@@ -63,7 +63,7 @@ const messages = ref([
     id: 1,
     role: 'assistant',
     content:
-      'হ্যালো! ঢাকার পার্কিং নিয়ে আপনার কী জানতে ইচ্ছা করছে? কোন এলাকায়, কখন বা কী ধরনের গাড়ির জন্য পার্কিং খুঁজছেন? আমি আপনাকে সাহায্য করতে প্রস্তুত!\n\nএছাড়াও, আপনি চাইলে Send My Location বাটনে ক্লিক করে আপনার বর্তমান অবস্থান শেয়ার করতে পারেন। আমি আপনার কাছাকাছি থাকা Parkly-তে নিবন্ধিত পার্কিং সুবিধাগুলো খুঁজে পেতে সাহায্য করব, যাতে সহজেই আপনার জন্য উপযুক্ত পার্কিং স্পট খুঁজে নিতে পারেন।',
+      'হ্যালো! ঢাকার পার্কিং নিয়ে আপনার কী জানতে ইচ্ছা করছে? কোন এলাকায়, কখন বা কী ধরনের গাড়ির জন্য পার্কিং খুঁজছেন? আমি আপনাকে সাহায্য করতে প্রস্তুত!\n\nএছাড়াও, আপনি চাইলে Send My Location বাটনে ক্লিক করে আপনার বর্তমান অবস্থান শেয়ার করতে পারেন। আমি আপনার কাছাকাছি থাকা ParkSafe-তে নিবন্ধিত পার্কিং সুবিধাগুলো খুঁজে পেতে সাহায্য করব, যাতে সহজেই আপনার জন্য উপযুক্ত পার্কিং স্পট খুঁজে নিতে পারেন।',
     timestamp: formatTime(),
     facilities: [],
   },
@@ -72,8 +72,8 @@ const messages = ref([
 const quickActions = [
   { id: 'rates', label: 'পার্কিং রেট', icon: 'rate', query: 'ঢাকার বিভিন্ন এলাকায় পার্কিং রেট কেমন?' },
   { id: 'availability', label: 'পার্কিং উপলব্ধতা', icon: 'clock', query: 'এখন কোন কোন এলাকায় পার্কিং স্লট খালি আছে?' },
-  { id: 'booking', label: 'বুকিং সম্পর্কে সাহায্য', icon: 'help', query: 'Parkly থেকে পার্কিং বুকিং করার নিয়ম কী?' },
-  { id: 'facilities', label: 'পার্কিং সুবিধা সম্পর্কে জানুন', icon: 'shield', query: 'Parkly পার্কিং হাবগুলোতে কী কী নিরাপত্তা ও সুবিধা থাকে?' },
+  { id: 'booking', label: 'বুকিং সম্পর্কে সাহায্য', icon: 'help', query: 'ParkSafe থেকে পার্কিং বুকিং করার নিয়ম কী?' },
+  { id: 'facilities', label: 'পার্কিং সুবিধা সম্পর্কে জানুন', icon: 'shield', query: 'ParkSafe পার্কিং হাবগুলোতে কী কী নিরাপত্তা ও সুবিধা থাকে?' },
 ]
 
 function scrollToBottom() {
@@ -154,7 +154,7 @@ async function submitMessage(customText = null, extraMeta = {}) {
       }
     }
 
-    const { reply, facilities } = await sendAskParklyMessage(history)
+    const { reply, facilities } = await sendAskParkSafeMessage(history)
 
     messages.value.push({
       id: Date.now() + 1,
@@ -335,7 +335,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="parkly-chat-shell" :class="{ 'is-transparent-shell': transparentShell }">
+  <div class="parksafe-chat-shell" :class="{ 'is-transparent-shell': transparentShell }">
     <!-- Top Tabs -->
     <div v-if="showTabs" class="chat-top-tabs" role="tablist" aria-label="Search Mode">
       <button
@@ -367,7 +367,7 @@ onBeforeUnmount(() => {
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
         </svg>
-        <span>Ask Parkly AI</span>
+        <span>Ask ParkSafe AI</span>
         <span class="ai-badge">AI</span>
       </button>
     </div>
@@ -382,7 +382,7 @@ onBeforeUnmount(() => {
       >
         <!-- Assistant Avatar -->
         <div v-if="msg.role === 'assistant'" class="avatar-circle is-ai-avatar" aria-hidden="true">
-          <img src="/logo.png" alt="Parkly" class="ai-avatar-logo" />
+          <img src="/logo.png" alt="ParkSafe" class="ai-avatar-logo" />
         </div>
 
         <div class="msg-bubble">
@@ -434,7 +434,7 @@ onBeforeUnmount(() => {
       <!-- Typing Indicator -->
       <div v-if="isSending" class="chat-msg-row is-assistant">
         <div class="avatar-circle is-ai-avatar" aria-hidden="true">
-          <img src="/logo.png" alt="Parkly" class="ai-avatar-logo" />
+          <img src="/logo.png" alt="ParkSafe" class="ai-avatar-logo" />
         </div>
         <div class="msg-bubble is-typing">
           <span class="typing-dot"></span>
@@ -570,12 +570,12 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.parkly-chat-shell,
-.parkly-chat-shell * {
+.parksafe-chat-shell,
+.parksafe-chat-shell * {
   box-sizing: border-box;
 }
 
-.parkly-chat-shell {
+.parksafe-chat-shell {
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
@@ -589,7 +589,7 @@ onBeforeUnmount(() => {
   font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
 }
 
-.parkly-chat-shell.is-transparent-shell {
+.parksafe-chat-shell.is-transparent-shell {
   background: transparent;
   backdrop-filter: none;
   border: 1.5px solid var(--color-border, #bfe4d5);
@@ -598,13 +598,13 @@ onBeforeUnmount(() => {
   padding: 12px;
 }
 
-.parkly-chat-shell.is-transparent-shell .chat-top-tabs {
+.parksafe-chat-shell.is-transparent-shell .chat-top-tabs {
   background: var(--color-surface, rgba(255, 255, 255, 0.85));
   border-radius: 16px;
   border: 1px solid var(--color-border, #dce8e3);
 }
 
-.parkly-chat-shell.is-transparent-shell .chat-composer {
+.parksafe-chat-shell.is-transparent-shell .chat-composer {
   background: var(--color-surface, rgba(255, 255, 255, 0.9));
   border-radius: 18px;
   border: 1px solid var(--color-border, #dce8e3);

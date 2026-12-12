@@ -1,17 +1,17 @@
-# Parkly — Google OAuth 2.0 Developer Setup Guide
+# ParkSafe — Google OAuth 2.0 Developer Setup Guide
 
-This guide explains how to configure Google OAuth 2.0 credentials for Parkly development and production environments.
+This guide explains how to configure Google OAuth 2.0 credentials for ParkSafe development and production environments.
 
 ---
 
 ## 1. Google Cloud Console Setup
 
 1. Go to the [Google Cloud Console](https://console.cloud.google.com/).
-2. Create a new project or select an existing project (e.g. `Parkly`).
+2. Create a new project or select an existing project (e.g. `ParkSafe`).
 3. Navigate to **APIs & Services** > **OAuth consent screen**:
    - Choose **External** user type and click **Create**.
    - Fill in the required application details:
-     - **App name**: `Parkly`
+     - **App name**: `ParkSafe`
      - **User support email**: Your developer email
      - **Developer contact information**: Your developer email
    - Click **Save and Continue**.
@@ -31,7 +31,7 @@ This guide explains how to configure Google OAuth 2.0 credentials for Parkly dev
 1. Navigate to **APIs & Services** > **Credentials**.
 2. Click **Create Credentials** > **OAuth client ID**.
 3. Select **Application type**: `Web application`.
-4. Name: `Parkly Local Development`.
+4. Name: `ParkSafe Local Development`.
 5. **Authorized JavaScript origins**:
    - `http://localhost:5173` (Frontend Vue SPA)
    - `http://localhost:8000` (Backend Laravel API)

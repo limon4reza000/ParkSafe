@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * DOM Safety Linter for Parkly
+ * DOM Safety Linter for ParkSafe
  *
  * Ensures no component uses raw `removeChild` or direct unsafe DOM manipulation
  * on nodes that Vue or the browser lifecycle manages. Such calls are notorious
@@ -58,7 +58,7 @@ function checkFile(filePath) {
   })
 }
 
-console.log('Running Parkly DOM Safety Audit on frontend/src...')
+console.log('Running ParkSafe DOM Safety Audit on frontend/src...')
 walkDir(srcDir)
 
 if (hasErrors) {

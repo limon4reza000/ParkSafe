@@ -21,7 +21,7 @@ const faqs = [
   {
     id: 'availability',
     q: 'Is availability live?',
-    a: 'Availability is the number of free slots last reported by the parking operator or an administrator. Each facility shows when it was last updated; if it is old or missing, Parkly says so instead of guessing.',
+    a: 'Availability is the number of free slots last reported by the parking operator or an administrator. Each facility shows when it was last updated; if it is old or missing, ParkSafe says so instead of guessing.',
     group: 'discovery',
   },
   {
@@ -33,13 +33,13 @@ const faqs = [
   {
     id: 'near-me',
     q: 'How do I find parking near me?',
-    a: 'Allow location access, or choose District, Thana and Area manually. Parkly asks permission before using your location and the manual option always works.',
+    a: 'Allow location access, or choose District, Thana and Area manually. ParkSafe asks permission before using your location and the manual option always works.',
     group: 'discovery',
   },
   {
     id: 'ai-assistant',
     q: 'What does the AI assistant do?',
-    a: 'You can describe what you need in plain language, such as an affordable spot in Mirpur for an SUV. The AI picks out the area, vehicle type, budget and duration, and Parkly matches them against registered facilities. It does not create prices or availability and does not confirm bookings.',
+    a: 'You can describe what you need in plain language, such as an affordable spot in Mirpur for an SUV. The AI picks out the area, vehicle type, budget and duration, and ParkSafe matches them against registered facilities. It does not create prices or availability and does not confirm bookings.',
     group: 'ai',
   },
   {
@@ -158,7 +158,7 @@ let jsonLdScript = null
 
 function injectSchema() {
   // Clean up any existing instance before injecting
-  const existing = document.getElementById('parkly-faq-jsonld')
+  const existing = document.getElementById('parksafe-faq-jsonld')
   if (existing) {
     existing.remove()
   }
@@ -177,7 +177,7 @@ function injectSchema() {
   }
 
   jsonLdScript = document.createElement('script')
-  jsonLdScript.id = 'parkly-faq-jsonld'
+  jsonLdScript.id = 'parksafe-faq-jsonld'
   jsonLdScript.type = 'application/ld+json'
   jsonLdScript.text = JSON.stringify(schema)
   document.head.appendChild(jsonLdScript)
@@ -196,7 +196,7 @@ onBeforeUnmount(() => {
       jsonLdScript.remove()
       jsonLdScript = null
     } else {
-      const existing = document.getElementById('parkly-faq-jsonld')
+      const existing = document.getElementById('parksafe-faq-jsonld')
       if (existing) existing.remove()
     }
   } catch (err) {
@@ -206,7 +206,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="faq" class="parkly-faq-section">
+  <section id="faq" class="parksafe-faq-section">
     <!-- Anchor hook for legacy #support links -->
     <div id="support" class="faq-scroll-anchor" aria-hidden="true"></div>
 
@@ -219,7 +219,7 @@ onBeforeUnmount(() => {
             <span class="faq-mono-eyebrow">FAQ</span>
             <h2 class="faq-serif-heading">Questions, answered.</h2>
             <p class="faq-intro-desc">
-              The things drivers and operators ask most about Parkly. Still stuck?
+              The things drivers and operators ask most about ParkSafe. Still stuck?
               <router-link to="/contact" class="faq-inline-link">Contact support</router-link>
               and we will help.
             </p>
@@ -299,7 +299,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.parkly-faq-section {
+.parksafe-faq-section {
   position: relative;
   width: 100%;
   padding: 64px 20px;
@@ -308,7 +308,7 @@ onBeforeUnmount(() => {
 }
 
 @media (min-width: 768px) {
-  .parkly-faq-section {
+  .parksafe-faq-section {
     padding: 96px 24px;
   }
 }

@@ -2,12 +2,12 @@
 /**
  * CtaBannerSection Component — Mastercard-Inspired Rounded Stadium Banner
  * Heading: "Ready to Find Your Parking Spot?"
- * Description: "Skip the hassle. Discover, compare, and book parking with Parkly."
+ * Description: "Skip the hassle. Discover, compare, and book parking with ParkSafe."
  * Button: "Find Parking Now"
  *
  * Characteristics:
  * - 40px oversized rounded stadium corners
- * - Parkly Navy + Teal palette
+ * - ParkSafe Navy + Teal palette
  * - Thin orbital arcs
  * - Pill-shaped primary action
  */
@@ -39,7 +39,7 @@ defineEmits(['action'])
           </h2>
 
           <p class="cta-description">
-            Skip the hassle. Discover, compare, and book parking with Parkly.
+            Skip the hassle. Discover, compare, and book parking with ParkSafe.
           </p>
 
           <div class="cta-actions">

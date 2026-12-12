@@ -1,4 +1,4 @@
-const PREVIEW_STORAGE_KEY = 'parkly-operator-dashboard-preview'
+const PREVIEW_STORAGE_KEY = 'parksafe-operator-dashboard-preview'
 
 const previewDivisions = [
   { id: 1, parent_id: null, name: 'Dhaka', type: 'division', slug: 'dhaka' },

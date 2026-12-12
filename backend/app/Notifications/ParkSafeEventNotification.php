@@ -8,7 +8,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class ParklyEventNotification extends Notification implements ShouldQueue
+class ParkSafeEventNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
@@ -48,7 +48,7 @@ class ParklyEventNotification extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         $mail = (new MailMessage)
-            ->subject("Parkly — {$this->title}")
+            ->subject("ParkSafe — {$this->title}")
             ->greeting("Hello " . ($notifiable->name ?? 'Driver') . ",")
             ->line($this->message);
 
@@ -56,14 +56,14 @@ class ParklyEventNotification extends Notification implements ShouldQueue
             $mail->action($this->actionLabel ?? 'View Details', url($this->actionUrl));
         }
 
-        return $mail->line('Thank you for using Parkly Smart Parking.');
+        return $mail->line('Thank you for using ParkSafe Smart Parking.');
     }
 
     public function toSms(object $notifiable): array
     {
         return [
             'event_type' => $this->eventType,
-            'message' => $this->smsText ?? "Parkly: {$this->title} - {$this->message}",
+            'message' => $this->smsText ?? "ParkSafe: {$this->title} - {$this->message}",
         ];
     }
 

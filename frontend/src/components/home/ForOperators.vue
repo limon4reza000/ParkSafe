@@ -147,7 +147,7 @@ onMounted(async () => {
             <div class="mock-header">
               <div class="mock-brand">
                 <span class="mock-dot"></span>
-                <strong>Parkly Operator Console</strong>
+                <strong>ParkSafe Operator Console</strong>
               </div>
               <span class="mock-badge">{{ facilitiesList.length }} Dhaka Hubs</span>
             </div>

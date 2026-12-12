@@ -135,7 +135,7 @@ function handleAvatarChange(event) {
     } catch {
       // ignore storage quota errors
     }
-    window.dispatchEvent(new CustomEvent('parkly-avatar-updated', { detail: dataUrl }))
+    window.dispatchEvent(new CustomEvent('parksafe-avatar-updated', { detail: dataUrl }))
     profileSuccess.value = 'Profile photo updated.'
   }
   reader.readAsDataURL(file)
@@ -149,7 +149,7 @@ function removeAvatar() {
   } catch {
     // ignore
   }
-  window.dispatchEvent(new CustomEvent('parkly-avatar-updated', { detail: '' }))
+  window.dispatchEvent(new CustomEvent('parksafe-avatar-updated', { detail: '' }))
   profileSuccess.value = 'Profile photo removed.'
 }
 
@@ -472,7 +472,7 @@ const settingsTabs = computed(() => [
 })))
 
 const notificationChannels = [
-  { key: 'in_app', label: 'In-app alerts', hint: 'Bell alerts in the operator console and Parkly navbar.', icon: 'bell' },
+  { key: 'in_app', label: 'In-app alerts', hint: 'Bell alerts in the operator console and ParkSafe navbar.', icon: 'bell' },
   { key: 'email', label: 'Email', hint: 'Booking summaries, cancellations, payments and facility notices.', icon: 'info' },
   { key: 'sms', label: 'SMS', hint: 'Urgent bookings and low-slot warnings to your verified phone.', icon: 'alert' },
 ]
@@ -483,7 +483,7 @@ const workspaceLinks = computed(() => [
   { to: '/operator/bookings', label: 'Bookings', hint: 'Reservations at your facilities', icon: 'calendar' },
   { to: '/operator/occupancy', label: 'Live Occupancy', hint: 'Real-time space usage', icon: 'car' },
   ...(isPreviewMode ? [] : [{ to: '/profile', label: 'Driver Profile & Passes', hint: 'Your own bookings and gate passes', icon: 'user' }]),
-  { to: '/', label: 'Public Parkly site', hint: 'See what drivers see', icon: 'home' },
+  { to: '/', label: 'Public ParkSafe site', hint: 'See what drivers see', icon: 'home' },
 ])
 
 const themeOptions = [
@@ -1052,7 +1052,7 @@ onMounted(loadProfile)
   transition: filter .15s ease, border-color .15s ease;
 }
 
-.ops-btn :deep(.parkly-sprite-icon) {
+.ops-btn :deep(.parksafe-sprite-icon) {
   width: 15px;
   height: 15px;
 }
@@ -1106,7 +1106,7 @@ onMounted(loadProfile)
   font-weight: 600;
 }
 
-.ops-vtag :deep(.parkly-sprite-icon) {
+.ops-vtag :deep(.parksafe-sprite-icon) {
   width: 13px;
   height: 13px;
 }
@@ -1307,7 +1307,7 @@ onMounted(loadProfile)
   font-size: 12.5px;
 }
 
-.ops-alert :deep(.parkly-sprite-icon) {
+.ops-alert :deep(.parksafe-sprite-icon) {
   width: 15px;
   height: 15px;
   flex: 0 0 15px;
@@ -1353,7 +1353,7 @@ onMounted(loadProfile)
   background: var(--color-primary-light);
 }
 
-.ops-switch-row__icon :deep(.parkly-sprite-icon) {
+.ops-switch-row__icon :deep(.parksafe-sprite-icon) {
   width: 16px;
   height: 16px;
 }
@@ -1452,7 +1452,7 @@ onMounted(loadProfile)
   background: var(--color-primary-light);
 }
 
-.ops-shortcut__icon :deep(.parkly-sprite-icon) {
+.ops-shortcut__icon :deep(.parksafe-sprite-icon) {
   width: 16px;
   height: 16px;
 }

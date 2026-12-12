@@ -2,8 +2,8 @@
 /**
  * RegisterView Component
  * Route: /register
- * Heading: "Create Your Parkly Account"
- * Subtitle: "Join Parkly and make parking easier."
+ * Heading: "Create Your ParkSafe Account"
+ * Subtitle: "Join ParkSafe and make parking easier."
  */
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
@@ -166,8 +166,8 @@ function handleGoogleSignUp() {
 
 <template>
   <AuthCard
-    title="Create Your Parkly Account"
-    subtitle="Join Parkly and make parking easier."
+    title="Create Your ParkSafe Account"
+    subtitle="Join ParkSafe and make parking easier."
     compact
   >
     <!-- Pending Approval Banner for Operator -->
@@ -497,7 +497,7 @@ function handleGoogleSignUp() {
     line-height: 1.2;
   }
 
-  :deep(.parkly-input-group) {
+  :deep(.parksafe-input-group) {
     gap: 2px;
   }
 
@@ -516,7 +516,7 @@ function handleGoogleSignUp() {
     height: 38px;
   }
 
-  :deep(.parkly-button.size-md) {
+  :deep(.parksafe-button.size-md) {
     height: 36px;
     padding-top: var(--space-1);
     padding-bottom: var(--space-1);

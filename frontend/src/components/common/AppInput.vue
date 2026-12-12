@@ -1,7 +1,7 @@
 <script setup>
 /**
  * AppInput Component
- * Accessible input component for Parkly Design System.
+ * Accessible input component for ParkSafe Design System.
  *
  * @prop {string|number} modelValue - Input value bound via v-model
  * @prop {string} id - Unique identifier (auto-fallback to generated id)
@@ -22,7 +22,7 @@ const props = defineProps({
   },
   id: {
     type: String,
-    default: () => `parkly-input-${Math.random().toString(36).slice(2, 9)}`,
+    default: () => `parksafe-input-${Math.random().toString(36).slice(2, 9)}`,
   },
   label: {
     type: String,
@@ -64,7 +64,7 @@ function onInput(event) {
 </script>
 
 <template>
-  <div class="parkly-input-group" :class="{ 'has-error': hasError, 'is-disabled': disabled }">
+  <div class="parksafe-input-group" :class="{ 'has-error': hasError, 'is-disabled': disabled }">
     <label v-if="label" :for="id" class="input-label">
       {{ label }}
       <span v-if="required" class="required-star" aria-hidden="true">*</span>
@@ -105,7 +105,7 @@ function onInput(event) {
 </template>
 
 <style scoped>
-.parkly-input-group {
+.parksafe-input-group {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);

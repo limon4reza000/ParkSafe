@@ -2,7 +2,7 @@
 /**
  * CancellationPolicyView Component
  * Route: /cancellation-policy
- * Clear, proposal-grounded cancellation and refund guidelines for Parkly.
+ * Clear, proposal-grounded cancellation and refund guidelines for ParkSafe.
  * Draft, subject to legal review.
  */
 import { ref, onMounted, onUnmounted } from 'vue'
@@ -58,7 +58,7 @@ onUnmounted(() => {
         </div>
         <h1 class="header-title">Cancellation & Refund Policy</h1>
         <p class="header-lead">
-          Parkly connects drivers with registered parking facilities across Dhaka. This policy details cancellation windows, refund processing, and discrepancy resolution.
+          ParkSafe connects drivers with registered parking facilities across Dhaka. This policy details cancellation windows, refund processing, and discrepancy resolution.
         </p>
         <div class="header-meta">
           <span class="meta-item">Effective: {{ lastUpdated }}</span>
@@ -98,7 +98,7 @@ onUnmounted(() => {
         <section id="overview" class="content-section">
           <h2>1. Overview & Prototype Scope</h2>
           <p>
-            Parkly operates as a parking discovery, fee calculation, and reservation management platform. Parking facility availability is reported by authorized operators and administrators, and staff verify booking confirmations at entry.
+            ParkSafe operates as a parking discovery, fee calculation, and reservation management platform. Parking facility availability is reported by authorized operators and administrators, and staff verify booking confirmations at entry.
           </p>
           <p>
             During the prototype release, all payments are conducted in sandbox mode. No live funds are deducted from bank accounts or mobile financial services (bKash/Nagad) during prototype testing.
@@ -108,7 +108,7 @@ onUnmounted(() => {
         <section id="cancellation-rules" class="content-section">
           <h2>2. Cancellation Eligibility</h2>
           <p>
-            Users who reserve a parking spot through Parkly may cancel their reservation under the following conditions:
+            Users who reserve a parking spot through ParkSafe may cancel their reservation under the following conditions:
           </p>
           <ul>
             <li><strong>Advance Cancellation:</strong> Cancellations made at least 60 minutes prior to the booked arrival window qualify for full restoration of recorded availability and a full refund note.</li>
@@ -136,7 +136,7 @@ onUnmounted(() => {
           </p>
           <ol>
             <li>Present your digital invoice reference to our support desk immediately via the <router-link to="/contact?topic=report_discrepancy" class="inline-link">Report a Problem</router-link> form.</li>
-            <li>Parkly will flag the facility's reported availability for immediate administrative review.</li>
+            <li>ParkSafe will flag the facility's reported availability for immediate administrative review.</li>
             <li>You will receive a 100% full refund and an alternate nearby parking recommendation.</li>
           </ol>
         </section>
@@ -158,7 +158,7 @@ onUnmounted(() => {
             For any queries regarding cancellations, disputed charges, or facility reports, please reach out through our official support channels:
           </p>
           <div class="contact-box">
-            <p><strong>Support Email:</strong> support@parkly.com.bd</p>
+            <p><strong>Support Email:</strong> support@parksafe.com.bd</p>
             <p><strong>Support Phone:</strong> +880 1700-000000 (Sun – Thu, 9 AM – 6 PM BST)</p>
             <p><strong>Online Form:</strong> <router-link to="/contact" class="inline-link">Submit a Support Ticket</router-link></p>
           </div>

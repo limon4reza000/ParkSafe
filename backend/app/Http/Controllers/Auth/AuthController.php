@@ -58,7 +58,7 @@ class AuthController extends Controller
             }
 
             if (Schema::hasTable('personal_access_tokens')) {
-                $token = $user->createToken('parkly-web')->plainTextToken;
+                $token = $user->createToken('parksafe-web')->plainTextToken;
             }
         }
 
@@ -121,7 +121,7 @@ class AuthController extends Controller
 
         $token = null;
         if ($authenticatedUser && Schema::hasTable('personal_access_tokens')) {
-            $token = $authenticatedUser->createToken('parkly-web')->plainTextToken;
+            $token = $authenticatedUser->createToken('parksafe-web')->plainTextToken;
         }
 
         return response()->json([

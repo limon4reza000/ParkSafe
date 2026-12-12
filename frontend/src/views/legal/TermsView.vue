@@ -2,8 +2,8 @@
 /**
  * TermsView Component
  * Route: /terms
- * Professional Terms of Service for Parkly Parking Platform.
- * Matches Parkly design system tokens, typography, and dark/light theme.
+ * Professional Terms of Service for ParkSafe Parking Platform.
+ * Matches ParkSafe design system tokens, typography, and dark/light theme.
  */
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
@@ -13,7 +13,7 @@ const lastUpdated = 'November 20, 2026'
 
 const sections = [
   { id: 'acceptance', title: '1. Acceptance of Terms' },
-  { id: 'services', title: '2. Parkly Services & Scope' },
+  { id: 'services', title: '2. ParkSafe Services & Scope' },
   { id: 'accounts', title: '3. User Accounts & Verification' },
   { id: 'booking-payment', title: '4. Reservations, Fees & Payments' },
   { id: 'cancellation', title: '5. Cancellation & Refund Policy' },
@@ -65,7 +65,7 @@ onUnmounted(() => {
         </div>
         <h1 class="header-title">Terms of Service</h1>
         <p class="header-lead">
-          Please read these terms carefully before accessing or using Parkly's smart parking reservation, navigation, and automated payment services.
+          Please read these terms carefully before accessing or using ParkSafe's smart parking reservation, navigation, and automated payment services.
         </p>
         <div class="header-meta">
           <span class="meta-item">Effective: {{ lastUpdated }}</span>
@@ -102,7 +102,7 @@ onUnmounted(() => {
               </svg>
               <span>Privacy Policy</span>
             </router-link>
-            <a href="mailto:legal@parkly.com" class="sidebar-btn">
+            <a href="mailto:legal@parksafe.com" class="sidebar-btn">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                 <polyline points="22,6 12,13 2,6"/>
@@ -119,7 +119,7 @@ onUnmounted(() => {
         <section id="acceptance" class="doc-section">
           <h2>1. Acceptance of Terms</h2>
           <p>
-            By registering for an account, browsing parking spots, or completing a reservation through the Parkly website, mobile web, or APIs (collectively, the "Platform"), you agree to be legally bound by these Terms of Service ("Terms") and our incorporated <router-link to="/privacy" class="inline-link">Privacy Policy</router-link>.
+            By registering for an account, browsing parking spots, or completing a reservation through the ParkSafe website, mobile web, or APIs (collectively, the "Platform"), you agree to be legally bound by these Terms of Service ("Terms") and our incorporated <router-link to="/privacy" class="inline-link">Privacy Policy</router-link>.
           </p>
           <p>
             If you represent a business entity, parking operator, or corporate fleet, you affirm that you have the full authority to bind that entity to these Terms. If you do not agree with any part of these conditions, you must discontinue using our services immediately.
@@ -128,12 +128,12 @@ onUnmounted(() => {
 
         <!-- Section 2 -->
         <section id="services" class="doc-section">
-          <h2>2. Parkly Services & Scope</h2>
+          <h2>2. ParkSafe Services & Scope</h2>
           <p>
-            Parkly operates an intelligent parking marketplace and mobility orchestration platform. We connect verified drivers ("Drivers") seeking vehicle storage with independent commercial, retail, residential, and municipal parking facility owners and operators ("Operators").
+            ParkSafe operates an intelligent parking marketplace and mobility orchestration platform. We connect verified drivers ("Drivers") seeking vehicle storage with independent commercial, retail, residential, and municipal parking facility owners and operators ("Operators").
           </p>
           <div class="highlight-box">
-            <strong>Platform Facilitator Notice:</strong> Parkly is a technology platform and broker. Unless expressly stated otherwise on a specific facility page, Parkly does not own, lease, control, or operate physical parking garages, nor do we employ parking attendants or valet personnel.
+            <strong>Platform Facilitator Notice:</strong> ParkSafe is a technology platform and broker. Unless expressly stated otherwise on a specific facility page, ParkSafe does not own, lease, control, or operate physical parking garages, nor do we employ parking attendants or valet personnel.
           </div>
           <p>
             Platform features include real-time spot occupancy forecasting, automated gate access via License Plate Recognition (ANPR) and dynamic QR codes, EV charger allocation, and cashless digital payment processing.
@@ -144,13 +144,13 @@ onUnmounted(() => {
         <section id="accounts" class="doc-section">
           <h2>3. User Accounts & Verification</h2>
           <p>
-            To book spaces, store vehicle profiles, and access fast-gate privileges, users must create a Parkly account. You agree to:
+            To book spaces, store vehicle profiles, and access fast-gate privileges, users must create a ParkSafe account. You agree to:
           </p>
           <ul>
             <li>Provide accurate, current, and complete legal name, email address, phone number, and vehicle registration credentials.</li>
             <li>Maintain the confidentiality of your account password and security credentials.</li>
             <li>Accept sole responsibility for all activities, booking charges, and gate authorizations made under your account.</li>
-            <li>Notify Parkly immediately at <a href="mailto:security@parkly.com" class="inline-link">security@parkly.com</a> upon suspecting unauthorized account access.</li>
+            <li>Notify ParkSafe immediately at <a href="mailto:security@parksafe.com" class="inline-link">security@parksafe.com</a> upon suspecting unauthorized account access.</li>
           </ul>
         </section>
 
@@ -158,7 +158,7 @@ onUnmounted(() => {
         <section id="booking-payment" class="doc-section">
           <h2>4. Reservations, Fees & Payments</h2>
           <p>
-            When booking through Parkly, rates displayed include parking tariffs set by operators, applicable municipal taxes, and transparent Parkly service facilitation fees.
+            When booking through ParkSafe, rates displayed include parking tariffs set by operators, applicable municipal taxes, and transparent ParkSafe service facilitation fees.
           </p>
           <ul>
             <li><strong>Guaranteed Bay Allocation:</strong> Confirmed reservations reserve an available space matching your chosen vehicle tier during the designated entry and exit window.</li>
@@ -186,7 +186,7 @@ onUnmounted(() => {
                 <tr>
                   <td>More than 2 hours before start time</td>
                   <td><span class="tag-badge is-success">100% Full Refund</span></td>
-                  <td>Instant to Parkly Wallet / 2-3 days card</td>
+                  <td>Instant to ParkSafe Wallet / 2-3 days card</td>
                 </tr>
                 <tr>
                   <td>Between 30 min and 2 hours before start</td>
@@ -223,10 +223,10 @@ onUnmounted(() => {
         <section id="operators" class="doc-section">
           <h2>7. Operator Terms & Bay Commitments</h2>
           <p>
-            Operators listing inventory on the Parkly platform represent that their facilities comply with all local zoning, safety, fire prevention, and commercial insurance mandates.
+            Operators listing inventory on the ParkSafe platform represent that their facilities comply with all local zoning, safety, fire prevention, and commercial insurance mandates.
           </p>
           <p>
-            Operators must maintain active telemetry links with Parkly's sensor and gate APIs, honour valid driver pass confirmations, and maintain unobstructed ingress/egress routes. Failure to honor verified reservations subjects the operator to platform penalties and algorithmic de-ranking.
+            Operators must maintain active telemetry links with ParkSafe's sensor and gate APIs, honour valid driver pass confirmations, and maintain unobstructed ingress/egress routes. Failure to honor verified reservations subjects the operator to platform penalties and algorithmic de-ranking.
           </p>
         </section>
 
@@ -234,10 +234,10 @@ onUnmounted(() => {
         <section id="liability" class="doc-section">
           <h2>8. Limitation of Liability & Disclaimers</h2>
           <p>
-            Parkly services are provided on an "as is" and "as available" basis without warranties of any kind, whether express or implied.
+            ParkSafe services are provided on an "as is" and "as available" basis without warranties of any kind, whether express or implied.
           </p>
           <p>
-            To the maximum extent permitted by applicable law, Parkly Technologies Inc., its officers, employees, and agents shall not be liable for any direct, indirect, incidental, punitive, or consequential damages resulting from:
+            To the maximum extent permitted by applicable law, ParkSafe Technologies Inc., its officers, employees, and agents shall not be liable for any direct, indirect, incidental, punitive, or consequential damages resulting from:
           </p>
           <ul>
             <li>Physical damage, collision, theft, burglary, fire, or vandalism occurring inside third-party parking garages.</li>
@@ -250,12 +250,12 @@ onUnmounted(() => {
         <section id="termination" class="doc-section">
           <h2>9. Account Suspension & Termination</h2>
           <p>
-            Parkly reserves the right to suspend or permanently terminate user accounts or gate access credentials without prior notice in instances of:
+            ParkSafe reserves the right to suspend or permanently terminate user accounts or gate access credentials without prior notice in instances of:
           </p>
           <ul>
             <li>Fraudulent payment chargebacks, credit card abuse, or counterfeit voucher redemption.</li>
             <li>Reckless driving, verbal or physical harassment of garage personnel, or property destruction.</li>
-            <li>Automated scraping of Parkly pricing data or attempted exploitation of gate hardware APIs.</li>
+            <li>Automated scraping of ParkSafe pricing data or attempted exploitation of gate hardware APIs.</li>
           </ul>
         </section>
 
@@ -269,9 +269,9 @@ onUnmounted(() => {
             <h3>Questions regarding our terms?</h3>
             <p>Our legal and compliance team is available to assist users and enterprise garage partners.</p>
             <div class="contact-details">
-              <span><strong>Email:</strong> legal@parkly.com</span>
-              <span><strong>Compliance Office:</strong> Parkly Technologies Inc., Gulshan-2, Dhaka 1212, Bangladesh</span>
-              <span><strong>Support Hotline:</strong> +880 (0) 9612-PARKLY</span>
+              <span><strong>Email:</strong> legal@parksafe.com</span>
+              <span><strong>Compliance Office:</strong> ParkSafe Technologies Inc., Gulshan-2, Dhaka 1212, Bangladesh</span>
+              <span><strong>Support Hotline:</strong> +880 (0) 9612-PARKSAFE</span>
             </div>
           </div>
         </section>

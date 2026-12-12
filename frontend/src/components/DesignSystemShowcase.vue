@@ -1,7 +1,7 @@
 <script setup>
 /**
  * DesignSystemShowcase Component
- * Displays and tests all Parkly design system elements:
+ * Displays and tests all ParkSafe design system elements:
  * - Brand typography & colors
  * - AppButton variants and sizes
  * - AppInput states (normal, with prefix/suffix, error, hint, disabled)
@@ -34,7 +34,7 @@ function triggerLoading() {
     <!-- Header Banner -->
     <header class="showcase-header">
       <div class="badge">Design System Preview</div>
-      <h1 class="showcase-title">Parkly Shared UI Foundation</h1>
+      <h1 class="showcase-title">ParkSafe Shared UI Foundation</h1>
       <p class="showcase-subtitle">
         Find. Book. Park. — Modern minimal token-driven components supporting Light & Dark themes.
       </p>
@@ -136,7 +136,7 @@ function triggerLoading() {
           v-model="sampleEmail"
           label="Email Address"
           type="email"
-          placeholder="driver@parkly.com"
+          placeholder="driver@parksafe.com"
           required
         />
 

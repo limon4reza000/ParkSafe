@@ -802,7 +802,7 @@ onMounted(loadBooking)
         <dl class="pm-modal-summary">
           <div>
             <dt>Merchant</dt>
-            <dd>Parkly Technologies BD</dd>
+            <dd>ParkSafe Technologies BD</dd>
           </div>
           <div>
             <dt>Transaction Ref</dt>

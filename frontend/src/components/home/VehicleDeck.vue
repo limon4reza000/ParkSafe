@@ -1,7 +1,7 @@
 <script setup>
 /**
  * VehicleDeck Component
- * True edge-to-edge, full-window scroll-driven card deck with 3D stacking physics for Parkly.
+ * True edge-to-edge, full-window scroll-driven card deck with 3D stacking physics for ParkSafe.
  * Section ID: #pricing
  *
  * Requirements:

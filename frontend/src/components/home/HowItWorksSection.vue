@@ -51,7 +51,7 @@ const steps = [
       <div class="section-header">
         <div class="eyebrow">
           <span class="eyebrow-dot" aria-hidden="true"></span>
-          HOW PARKLY WORKS
+          HOW PARKSAFE WORKS
         </div>
         <h2 class="section-title">Parking in four effortless steps.</h2>
         <p class="section-subtitle">

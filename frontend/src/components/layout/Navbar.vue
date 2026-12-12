@@ -2,7 +2,7 @@
 /**
  * Navbar Component — Mastercard-Inspired Floating Pill Navigation
  * Floating pill-shaped bar docked below the viewport top with rounded shoulders.
- * Uses Parkly's existing Navy + Teal tokens & light/dark theme switching.
+ * Uses ParkSafe's existing Navy + Teal tokens & light/dark theme switching.
  * Integrates Vue Router auth links and Pinia auth state.
  */
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
@@ -84,8 +84,8 @@ function onAvatarUpdated(e) {
 }
 
 watch(() => authStore.user, syncNavAvatar, { immediate: true })
-onMounted(() => window.addEventListener('parkly-avatar-updated', onAvatarUpdated))
-onUnmounted(() => window.removeEventListener('parkly-avatar-updated', onAvatarUpdated))
+onMounted(() => window.addEventListener('parksafe-avatar-updated', onAvatarUpdated))
+onUnmounted(() => window.removeEventListener('parksafe-avatar-updated', onAvatarUpdated))
 
 const userInitials = computed(() => {
   const name = authStore.userName
@@ -146,23 +146,23 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header class="parkly-navbar-wrapper" :class="{ 'is-scrolled': isScrolled }">
+  <header class="parksafe-navbar-wrapper" :class="{ 'is-scrolled': isScrolled }">
     <div class="navbar-pill">
       <!-- Brand Logo -->
-      <router-link to="/" class="brand-group" aria-label="Parkly Home" @click="closeMobileMenu">
+      <router-link to="/" class="brand-group" aria-label="ParkSafe Home" @click="closeMobileMenu">
         <div class="brand-symbol" aria-hidden="true">
-          <img :src="logoUrl" alt="Parkly Logo" class="brand-logo-img" />
+          <img :src="logoUrl" alt="ParkSafe Logo" class="brand-logo-img" />
           <span class="symbol-orbit-dot" aria-hidden="true"></span>
         </div>
         <div class="brand-text">
-          <span class="brand-name">Parkly</span>
+          <span class="brand-name">ParkSafe</span>
         </div>
       </router-link>
 
       <!-- Desktop Links: Airy pill spacing -->
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="/#discovery" class="nav-link" @click.prevent="handleSectionNav('discovery')">Find Parking</a>
-        <router-link to="/ask-parkly" class="nav-link">Parkly AI</router-link>
+        <router-link to="/ask-parksafe" class="nav-link">ParkSafe AI</router-link>
         <a href="/#journey" class="nav-link" @click.prevent="handleSectionNav('journey')">How It Works</a>
         <a href="/#locations" class="nav-link" @click.prevent="handleSectionNav('locations')">Locations</a>
         <a href="/#operators" class="nav-link" @click.prevent="handleSectionNav('operators')">For Operators</a>
@@ -240,7 +240,7 @@ onUnmounted(() => {
                 :class="{ 'is-unread': !item.read_at }"
                 @click="notificationsStore.markAsRead(item.id); isNotifOpen = false; item.data?.action_url && router.push(item.data.action_url)"
               >
-                <strong>{{ item.data?.title || 'Parkly Update' }}</strong>
+                <strong>{{ item.data?.title || 'ParkSafe Update' }}</strong>
                 <p>{{ item.data?.message || '' }}</p>
               </li>
             </ul>
@@ -350,7 +350,7 @@ onUnmounted(() => {
           </div>
           <div class="mobile-drawer-links">
             <a href="/#discovery" class="mobile-link" @click.prevent="handleSectionNav('discovery')">Find Parking</a>
-            <router-link to="/ask-parkly" class="mobile-link" @click="closeMobileMenu">Parkly AI</router-link>
+            <router-link to="/ask-parksafe" class="mobile-link" @click="closeMobileMenu">ParkSafe AI</router-link>
             <a href="/#journey" class="mobile-link" @click.prevent="handleSectionNav('journey')">How It Works</a>
             <a href="/#locations" class="mobile-link" @click.prevent="handleSectionNav('locations')">Locations</a>
             <a href="/#operators" class="mobile-link" @click.prevent="handleSectionNav('operators')">For Operators</a>
@@ -395,7 +395,7 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.parkly-navbar-wrapper {
+.parksafe-navbar-wrapper {
   position: sticky;
   top: 0;
   z-index: 100;
@@ -407,7 +407,7 @@ onUnmounted(() => {
   transition: padding var(--transition-normal);
 }
 
-.parkly-navbar-wrapper.is-scrolled {
+.parksafe-navbar-wrapper.is-scrolled {
   padding-top: 10px;
 }
 
@@ -851,7 +851,7 @@ onUnmounted(() => {
 }
 
 @media (max-width: 640px) {
-  .parkly-navbar-wrapper {
+  .parksafe-navbar-wrapper {
     padding: 10px 14px;
   }
 

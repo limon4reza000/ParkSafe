@@ -130,7 +130,7 @@ class AdminFacilityController extends Controller
         }
 
         $facility->update($validated);
-        Cache::forget("parkly_facility_details_{$facility->id}");
+        Cache::forget("parksafe_facility_details_{$facility->id}");
 
         AuditLogService::record($request, 'facility.update', 'ParkingFacility', $facility->id, $oldValues, $facility->fresh()->toArray());
 
@@ -146,7 +146,7 @@ class AdminFacilityController extends Controller
         $facility = ParkingFacility::findOrFail($id);
         $oldValues = $facility->toArray();
         $facility->delete();
-        Cache::forget("parkly_facility_details_{$id}");
+        Cache::forget("parksafe_facility_details_{$id}");
 
         AuditLogService::record($request, 'facility.delete', 'ParkingFacility', (int) $id, $oldValues, null);
 
@@ -163,7 +163,7 @@ class AdminFacilityController extends Controller
         $facility->is_active = !$facility->is_active;
         $facility->save();
 
-        Cache::forget("parkly_facility_details_{$facility->id}");
+        Cache::forget("parksafe_facility_details_{$facility->id}");
 
         AuditLogService::record(
             $request,
@@ -218,7 +218,7 @@ class AdminFacilityController extends Controller
             }
         });
 
-        Cache::forget("parkly_facility_details_{$facility->id}");
+        Cache::forget("parksafe_facility_details_{$facility->id}");
         AuditLogService::record($request, 'facility.rates_sync', 'ParkingFacility', $facility->id, null, $validated['rates']);
 
         return response()->json([
@@ -262,7 +262,7 @@ class AdminFacilityController extends Controller
             }
         });
 
-        Cache::forget("parkly_facility_details_{$facility->id}");
+        Cache::forget("parksafe_facility_details_{$facility->id}");
         AuditLogService::record($request, 'facility.availability_sync', 'ParkingFacility', $facility->id, null, $validated['availabilities']);
 
         return response()->json([
@@ -287,7 +287,7 @@ class AdminFacilityController extends Controller
             'is_primary' => $validated['is_primary'] ?? false,
         ]);
 
-        Cache::forget("parkly_facility_details_{$facility->id}");
+        Cache::forget("parksafe_facility_details_{$facility->id}");
         AuditLogService::record($request, 'facility.photo_add', 'FacilityPhoto', $photo->id, null, $photo->toArray());
 
         return response()->json([
@@ -302,7 +302,7 @@ class AdminFacilityController extends Controller
         $old = $photo->toArray();
         $photo->delete();
 
-        Cache::forget("parkly_facility_details_{$id}");
+        Cache::forget("parksafe_facility_details_{$id}");
         AuditLogService::record($request, 'facility.photo_delete', 'FacilityPhoto', (int) $photoId, $old, null);
 
         return response()->json([

@@ -1,6 +1,6 @@
-# Parkly Shared Design System
+# ParkSafe Shared Design System
 
-> **Product**: Parkly — AI-Powered Parking Discovery and Booking Platform  
+> **Product**: ParkSafe — AI-Powered Parking Discovery and Booking Platform  
 > **Tagline**: *Find. Book. Park.*  
 > **Brand**: Modern Minimal (Teal + Navy)  
 > **Theme**: Light & Dark mode support  
@@ -68,7 +68,7 @@ const error = ref('')
     v-model="email"
     label="Email Address"
     type="email"
-    placeholder="driver@parkly.com"
+    placeholder="driver@parksafe.com"
     :error="error"
     hint="We'll send your booking confirmation here."
     required

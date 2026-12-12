@@ -12,7 +12,7 @@ const selectedRegion = ref('Bangladesh (EN)')
 </script>
 
 <template>
-  <footer class="parkly-footer">
+  <footer class="parksafe-footer">
     <div class="footer-inner">
       <!-- Conversational Headline Section -->
       <div class="footer-hero">
@@ -55,7 +55,7 @@ const selectedRegion = ref('Bangladesh (EN)')
         <div class="footer-column">
           <h3 class="column-header">COMPANY</h3>
           <ul class="column-links">
-            <li><router-link to="/terms">About Parkly</router-link></li>
+            <li><router-link to="/terms">About ParkSafe</router-link></li>
             <li><router-link to="/contact">Contact Support</router-link></li>
             <li><router-link to="/location-and-data-use">Location & Data Use</router-link></li>
             <li><router-link to="/privacy">Security & Trust</router-link></li>
@@ -81,10 +81,10 @@ const selectedRegion = ref('Bangladesh (EN)')
       <div class="footer-bottom">
         <div class="bottom-brand-group">
           <div class="mini-logo" aria-hidden="true">
-            <img :src="logoUrl" alt="Parkly Logo" class="footer-logo-img" />
+            <img :src="logoUrl" alt="ParkSafe Logo" class="footer-logo-img" />
           </div>
           <span class="copyright-text">
-            &copy; {{ currentYear }} Parkly Technologies Inc. All rights reserved.
+            &copy; {{ currentYear }} ParkSafe Technologies Inc. All rights reserved.
           </span>
         </div>
 
@@ -153,9 +153,9 @@ const selectedRegion = ref('Bangladesh (EN)')
 </template>
 
 <style scoped>
-.parkly-footer {
+.parksafe-footer {
   width: 100%;
-  background-color: #0B1220; /* Deep Navy surface, consistent with Parkly dark token */
+  background-color: #0B1220; /* Deep Navy surface, consistent with ParkSafe dark token */
   color: #F1F5F9;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   margin-top: auto;
@@ -187,7 +187,7 @@ const selectedRegion = ref('Bangladesh (EN)')
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: #14B8A6; /* Parkly Teal accent */
+  color: #14B8A6; /* ParkSafe Teal accent */
   text-transform: uppercase;
 }
 

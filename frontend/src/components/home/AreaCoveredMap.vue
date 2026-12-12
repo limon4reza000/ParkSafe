@@ -2,7 +2,7 @@
 /**
  * AreaCoveredMap Component
  * Real interactive Dhaka City Map (Leaflet + Google/OSM Dhaka tiles, theme-aware)
- * displaying Parkly logo pins at the exact GPS coordinates of all 11 covered Dhaka zones.
+ * displaying ParkSafe logo pins at the exact GPS coordinates of all 11 covered Dhaka zones.
  */
 import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 import L from 'leaflet'
@@ -75,14 +75,14 @@ function initDhakaMap() {
     subdomains: ['0', '1', '2', '3'],
   }).addTo(mapInstance)
 
-  // Place Parkly Logo Pins on every covered Dhaka zone
+  // Place ParkSafe Logo Pins on every covered Dhaka zone
   dhakaZoneCoords.forEach((zone) => {
     const icon = L.divIcon({
-      className: 'parkly-coverage-div-icon',
+      className: 'parksafe-coverage-div-icon',
       html: `
         <div class="cov-pin-wrap" title="${zone.name} (${zone.count} hubs)">
           <span class="cov-logo-ring">
-            <img src="/logo.png" alt="Parkly" class="cov-logo-img" />
+            <img src="/logo.png" alt="ParkSafe" class="cov-logo-img" />
           </span>
           <span class="cov-label-pill">
             <strong>${zone.name}</strong>
@@ -123,7 +123,7 @@ onUnmounted(() => {
       <SectionHeader
         eyebrow="Area Covered"
         title="Explore the coverage map"
-        :subtitle="`Parkly covers ${totalZones} major Dhaka zones with ${totalHubs} parking hubs. Click any Parkly logo pin on the Dhaka map to search that area.`"
+        :subtitle="`ParkSafe covers ${totalZones} major Dhaka zones with ${totalHubs} parking hubs. Click any ParkSafe logo pin on the Dhaka map to search that area.`"
       />
 
       <div class="dhaka-real-map-frame">
@@ -217,7 +217,7 @@ onUnmounted(() => {
   color: #FFFFFF;
 }
 
-:deep(.parkly-coverage-div-icon) {
+:deep(.parksafe-coverage-div-icon) {
   background: transparent;
   border: none;
 }

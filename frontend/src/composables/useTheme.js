@@ -1,5 +1,5 @@
 /**
- * useTheme composable for Parkly design system.
+ * useTheme composable for ParkSafe design system.
  * Supports 'light', 'dark', or 'system' modes, persists preference in localStorage,
  * and updates document.documentElement data-theme attribute.
  */

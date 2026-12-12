@@ -1,11 +1,11 @@
 /* =============================================================================
-   Parkly — Animated Dhaka street background with a looping "find parking" story
+   ParkSafe — Animated Dhaka street background with a looping "find parking" story
    Pure SVG + CSS animation. No images, no libraries, no network.
 
    STORY (one loop, default 40 s):
      1. Dhaka jam. A driver is stuck in traffic, phoning and messaging around,
         "Any parking?" / "No space!"  - stressed face, sweat, brake lights.
-     2. The driver finds a spot on Parkly. Route to the parking appears, signal
+     2. The driver finds a spot on ParkSafe. Route to the parking appears, signal
         turns green, the jam ahead clears.
      3. The car drives to the parking building and parks in the free bay.
         Happy face, "Parking confirmed".
@@ -15,17 +15,17 @@
    trees, lamps, parking building with a free bay.
 
    USAGE (plain HTML):
-     <script src="parkly-dhaka-bg.js" data-lang="en" data-opacity=".9"></script>
+     <script src="parksafe-dhaka-bg.js" data-lang="en" data-opacity=".9"></script>
        data-target=".hero-bg"  mount inside an element instead of fixed full window
        data-lang="en|bn"       text language (bn needs a Bengali font, e.g. Hind Siliguri)
        data-opacity=".9"       overall strength (the veil fades it for readability)
        data-story="on|off"     off = ambient city only (no hero story)
        data-duration="40"      story loop length in seconds
-       data-manual             do not auto-mount; call ParklyDhakaBg.mount(opts)
+       data-manual             do not auto-mount; call ParkSafeDhakaBg.mount(opts)
 
-   API:  var h = ParklyDhakaBg.mount({target, lang, opacity, story, duration});
+   API:  var h = ParkSafeDhakaBg.mount({target, lang, opacity, story, duration});
          h.destroy();          (idempotent, never throws)
-         ParklyDhakaBg.build(opts) -> { svg, css }   (for framework components)
+         ParkSafeDhakaBg.build(opts) -> { svg, css }   (for framework components)
    ============================================================================= */
 // Converted to SSR-safe ES module (artwork untouched)
 export function _build(o) { return _build(o); }
@@ -39,8 +39,8 @@ export function _build(o) { return _build(o); }
   var CAR = ['#E5484D', '#2F80ED', '#F2B01E', '#F8FAFC', '#475569', '#14B8A6', '#B07D4F', '#7C5CFC'];
 
   var TXT = {
-    en: { ask: 'Any parking?', none: 'No space!', call: 'Calling...', found: 'Found on Parkly', ok: 'Parking confirmed', tea: 'Tea', park: 'PARKING', jam: 'JAM' },
-    bn: { ask: 'পার্কিং আছে?', none: 'জায়গা নেই!', call: 'কল করছি...', found: 'Parkly-তে পাওয়া গেছে', ok: 'পার্কিং নিশ্চিত', tea: 'চা', park: 'পার্কিং', jam: 'জ্যাম' }
+    en: { ask: 'Any parking?', none: 'No space!', call: 'Calling...', found: 'Found on ParkSafe', ok: 'Parking confirmed', tea: 'Tea', park: 'PARKING', jam: 'JAM' },
+    bn: { ask: 'পার্কিং আছে?', none: 'জায়গা নেই!', call: 'কল করছি...', found: 'ParkSafe-তে পাওয়া গেছে', ok: 'পার্কিং নিশ্চিত', tea: 'চা', park: 'পার্কিং', jam: 'জ্যাম' }
   };
   var FONT = "'Hind Siliguri','Noto Sans Bengali',Inter,system-ui,sans-serif";
 
@@ -373,13 +373,13 @@ export function _build(o) { return _build(o); }
     var out = build(o), host = null;
     try { host = o.target ? (typeof o.target === 'string' ? document.querySelector(o.target) : o.target) : null; } catch (e) { host = null; }
     var style = document.createElement('style');
-    style.setAttribute('data-parkly-bg', '');
+    style.setAttribute('data-parksafe-bg', '');
     style.textContent = out.css;
     document.head.appendChild(style);
     var el = document.createElement('div');
     el.className = 'pkbg ' + (host ? 'pk-host' : 'pk-fixed');
     el.setAttribute('aria-hidden', 'true');
-    el.id = 'parklyBg';
+    el.id = 'parksafeBg';
     if (o.opacity != null && !isNaN(o.opacity)) el.style.setProperty('--pk-o', String(o.opacity));
     el.innerHTML = out.svg + '<div class="pkveil"></div>';
     var parent = host || document.body;

@@ -59,7 +59,7 @@ onUnmounted(() => {
         </div>
         <h1 class="header-title">Location & Data Use Disclosure</h1>
         <p class="header-lead">
-          Parkly believes in complete transparency. Here is exactly how device geolocation is requested, why manual location is always offered, and how payment data is handled.
+          ParkSafe believes in complete transparency. Here is exactly how device geolocation is requested, why manual location is always offered, and how payment data is handled.
         </p>
         <div class="header-meta">
           <span class="meta-item">Effective: {{ lastUpdated }}</span>
@@ -99,19 +99,19 @@ onUnmounted(() => {
         <section id="gps-permission" class="content-section">
           <h2>1. GPS Location Permission</h2>
           <p>
-            When searching for nearby parking spots in Dhaka, Parkly offers an optional <strong>"Current Location (GPS)"</strong> button.
+            When searching for nearby parking spots in Dhaka, ParkSafe offers an optional <strong>"Current Location (GPS)"</strong> button.
           </p>
           <ul>
-            <li><strong>User-Initiated Only:</strong> Parkly never requests browser location silently on page load. The browser's permission prompt appears only when you explicitly click the GPS search action.</li>
+            <li><strong>User-Initiated Only:</strong> ParkSafe never requests browser location silently on page load. The browser's permission prompt appears only when you explicitly click the GPS search action.</li>
             <li><strong>Purpose:</strong> Geolocation coordinates (latitude and longitude) are used solely to sort registered parking hubs by straight-line proximity to your current position.</li>
-            <li><strong>No Continuous Tracking:</strong> Parkly does not run background tracking, track journeys across the city, or store historical location breadcrumbs.</li>
+            <li><strong>No Continuous Tracking:</strong> ParkSafe does not run background tracking, track journeys across the city, or store historical location breadcrumbs.</li>
           </ul>
         </section>
 
         <section id="manual-alternative" class="content-section">
           <h2>2. Manual Location Alternative</h2>
           <p>
-            You are never required to share your device location to use Parkly.
+            You are never required to share your device location to use ParkSafe.
           </p>
           <ul>
             <li>Every search screen provides a <strong>Manual Zone Selector</strong> featuring official Dhaka commercial and civic parking hubs (Gulshan-1, Gulshan-2, Banani 11, Motijheel CBD, Dhanmondi 27, Panthapath, Uttara, Mirpur DOHS, and more).</li>
@@ -122,7 +122,7 @@ onUnmounted(() => {
         <section id="data-minimization" class="content-section">
           <h2>3. Data Minimization & Storage</h2>
           <p>
-            Parkly adheres to strict data minimization principles:
+            ParkSafe adheres to strict data minimization principles:
           </p>
           <ul>
             <li><strong>Browsing Without Accounts:</strong> You can explore registered facilities, map markers, pricing matrices, and reported slot counts completely anonymously without creating an account or providing personal details.</li>
@@ -134,11 +134,11 @@ onUnmounted(() => {
         <section id="payment-credentials" class="content-section">
           <h2>4. Payment Credentials Security</h2>
           <p>
-            <strong>Parkly never stores, logs, or processes raw payment credentials.</strong>
+            <strong>ParkSafe never stores, logs, or processes raw payment credentials.</strong>
           </p>
           <ul>
             <li>We do not store credit/debit card numbers, CVV/CVC codes, card expiration dates, or bank login credentials on our servers.</li>
-            <li>All checkout transactions in production are redirected to certified PCI-DSS compliant payment gateways (e.g., SSLCOMMERZ). Parkly receives only an authorized transaction reference token and verification status.</li>
+            <li>All checkout transactions in production are redirected to certified PCI-DSS compliant payment gateways (e.g., SSLCOMMERZ). ParkSafe receives only an authorized transaction reference token and verification status.</li>
             <li>During the current prototype release, payments operate strictly in <strong>sandbox mode</strong>. No financial accounts are connected or charged.</li>
           </ul>
         </section>
@@ -146,11 +146,11 @@ onUnmounted(() => {
         <section id="ai-boundaries" class="content-section">
           <h2>5. AI & External Map Boundaries</h2>
           <p>
-            Parkly integrates with Google Gemini for natural-language query parsing and map tile providers for spatial visualization:
+            ParkSafe integrates with Google Gemini for natural-language query parsing and map tile providers for spatial visualization:
           </p>
           <ul>
-            <li><strong>Gemini Natural Language Queries:</strong> When using the natural-language search bar ("Ask Parkly AI"), only your typed search query is processed to extract structured intent (e.g. "Gulshan-2", "SUV", "2 hours"). Your precise GPS coordinates, identity, and personal records are never passed to the LLM.</li>
-            <li><strong>Grounded Records Only:</strong> The AI never invents parking facilities or slots. All displayed facilities and rates come directly from verified records in Parkly's database.</li>
+            <li><strong>Gemini Natural Language Queries:</strong> When using the natural-language search bar ("Ask ParkSafe AI"), only your typed search query is processed to extract structured intent (e.g. "Gulshan-2", "SUV", "2 hours"). Your precise GPS coordinates, identity, and personal records are never passed to the LLM.</li>
+            <li><strong>Grounded Records Only:</strong> The AI never invents parking facilities or slots. All displayed facilities and rates come directly from verified records in ParkSafe's database.</li>
           </ul>
         </section>
 
@@ -161,7 +161,7 @@ onUnmounted(() => {
           </p>
           <ul>
             <li>Review all historical bookings associated with their account in their user profile.</li>
-            <li>Request deletion of their contact messages, operator enquiries, or subscriber status by contacting our support desk at <a href="mailto:support@parkly.com.bd" class="inline-link">support@parkly.com.bd</a>.</li>
+            <li>Request deletion of their contact messages, operator enquiries, or subscriber status by contacting our support desk at <a href="mailto:support@parksafe.com.bd" class="inline-link">support@parksafe.com.bd</a>.</li>
           </ul>
         </section>
       </article>

@@ -6,7 +6,7 @@ use App\Models\ParkingFacility;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
-class ParklyAiService
+class ParkSafeAiService
 {
     private const KNOWN_AREAS = [
         'gulshan', 'banani', 'dhanmondi', 'mirpur', 'uttara',
@@ -39,7 +39,7 @@ class ParklyAiService
         }
 
         $latencyMs = (int) round((microtime(true) - $start) * 1000);
-        Log::info('parkly.ai.chat', [
+        Log::info('parksafe.ai.chat', [
             'intent' => $intent,
             'has_location' => !empty($slots['location']),
             'results_count' => count($facilities),
@@ -63,7 +63,7 @@ class ParklyAiService
         }
 
         $systemPrompt = <<<PROMPT
-You are Parkly's friendly, concise assistant for parking in Dhaka, Bangladesh.
+You are ParkSafe's friendly, concise assistant for parking in Dhaka, Bangladesh.
 Rules:
 - Match the user's language (English, Bangla, or mixed Banglish) and tone.
 - Be warm, natural, and concise (short paragraphs). No emojis. No marketing hype.
@@ -72,7 +72,7 @@ Rules:
 - Classify the user's latest message into ONE intent:
   1. "greeting" (hi, hello, salam)
   2. "smalltalk" (how are you, thanks, bye)
-  3. "about_parkly" (how booking works, fees, invoice, availability meaning, supported vehicles)
+  3. "about_parksafe" (how booking works, fees, invoice, availability meaning, supported vehicles)
   4. "parking_search_incomplete" (wants parking but missing area/location)
   5. "parking_search" (wants parking and area/location is known from message or previous_slots)
   6. "booking_or_account_help" (needs help with booking/account)
@@ -133,7 +133,7 @@ PROMPT;
 
             return $decoded;
         } catch (\Throwable $e) {
-            Log::warning('parkly.ai.gemini_error', ['message' => $e->getMessage()]);
+            Log::warning('parksafe.ai.gemini_error', ['message' => $e->getMessage()]);
             return null;
         }
     }
@@ -161,18 +161,18 @@ PROMPT;
             ];
         }
 
-        // 2. About Parkly / How it works / Availability meaning
+        // 2. About ParkSafe / How it works / Availability meaning
         if (str_contains($lower, 'how does booking') || str_contains($lower, 'how booking works') || str_contains($lower, 'book')) {
             return [
-                'intent' => 'about_parkly',
+                'intent' => 'about_parksafe',
                 'reply' => 'Choose a Dhaka parking facility, select your vehicle type and duration, and the server calculates the fee. After payment, you receive a digital invoice with a Booking ID to show at the gate.',
                 'slots' => $previousSlots,
             ];
         }
         if (str_contains($lower, 'live') || str_contains($lower, 'availability')) {
             return [
-                'intent' => 'about_parkly',
-                'reply' => 'Availability is the number of open slots last reported by parking operators or admins, along with when it was updated. Parkly does not claim automated sensor detection.',
+                'intent' => 'about_parksafe',
+                'reply' => 'Availability is the number of open slots last reported by parking operators or admins, along with when it was updated. ParkSafe does not claim automated sensor detection.',
                 'slots' => $previousSlots,
             ];
         }

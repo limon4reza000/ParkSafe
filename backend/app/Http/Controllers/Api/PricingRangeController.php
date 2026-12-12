@@ -68,7 +68,7 @@ class PricingRangeController extends Controller
             'data' => $results,
             'meta' => [
                 'currency' => 'BDT',
-                'source' => 'Verified Parkly database records',
+                'source' => 'Verified ParkSafe database records',
                 'notice' => 'Operator-reported rates across registered Dhaka facilities.',
             ],
         ]);

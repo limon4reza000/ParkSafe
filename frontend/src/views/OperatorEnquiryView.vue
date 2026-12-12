@@ -67,7 +67,7 @@ async function handleSubmit() {
       <div class="operator-container header-inner">
         <div class="eyebrow-pill">
           <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span>Partner With Parkly</span>
+          <span>Partner With ParkSafe</span>
         </div>
         <h1 class="header-title">List Your Parking Facility</h1>
         <p class="header-lead">

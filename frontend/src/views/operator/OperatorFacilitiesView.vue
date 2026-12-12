@@ -451,7 +451,7 @@ onMounted(async () => {
         </div>
 
         <div v-if="!facility.is_active" class="approval-note">
-          This facility is not publicly listed. Activation is managed by Parkly.
+          This facility is not publicly listed. Activation is managed by ParkSafe.
         </div>
 
         <div class="facility-summary-grid">
@@ -525,7 +525,7 @@ onMounted(async () => {
     <div v-else class="facilities-empty">
       <span class="empty-illustration"><Icon name="building" /></span>
       <h3>Start with your first facility</h3>
-      <p>Add the facility’s location and contact details. New facilities stay inactive until reviewed by Parkly.</p>
+      <p>Add the facility’s location and contact details. New facilities stay inactive until reviewed by ParkSafe.</p>
       <AppButton variant="primary" @click="openCreate">
         <Icon name="plus" />
         Add a facility
@@ -622,8 +622,8 @@ onMounted(async () => {
               </label>
             </div>
             <p v-if="locationError" class="location-error" role="alert">{{ locationError }}</p>
-            <p v-else-if="isLoadingLocations" class="location-helper">Loading Parkly location options…</p>
-            <p v-else class="location-helper">Location options come from Parkly’s location directory. You can leave them blank if no area is available.</p>
+            <p v-else-if="isLoadingLocations" class="location-helper">Loading ParkSafe location options…</p>
+            <p v-else class="location-helper">Location options come from ParkSafe’s location directory. You can leave them blank if no area is available.</p>
           </section>
 
           <section class="form-section">
@@ -743,7 +743,7 @@ onMounted(async () => {
 
           <div v-if="!editingFacility" class="approval-disclaimer">
             <Icon name="info" />
-            <p>New facilities are saved as inactive and stay out of public search until Parkly activates them. Set vehicle rates and capacity separately in Pricing & Availability after creation.</p>
+            <p>New facilities are saved as inactive and stay out of public search until ParkSafe activates them. Set vehicle rates and capacity separately in Pricing & Availability after creation.</p>
           </div>
           <p v-if="operatorPreviewMode" class="preview-save-note">{{ operatorPreviewNotice }}</p>
           <div class="modal-actions">
@@ -856,7 +856,7 @@ onMounted(async () => {
   background: var(--color-primary-light);
 }
 
-.facility-avatar .parkly-sprite-icon {
+.facility-avatar .parksafe-sprite-icon {
   width: 21px;
 }
 
@@ -915,7 +915,7 @@ onMounted(async () => {
   font-weight: 650;
 }
 
-.facility-title-block .parkly-sprite-icon {
+.facility-title-block .parksafe-sprite-icon {
   width: 14px;
   flex: 0 0 14px;
 }
@@ -1028,12 +1028,12 @@ onMounted(async () => {
   padding-top: 14px;
 }
 
-.facility-actions :deep(.parkly-button) {
+.facility-actions :deep(.parksafe-button) {
   gap: 7px;
   font-size: 10px;
 }
 
-.facility-actions :deep(.parkly-sprite-icon) {
+.facility-actions :deep(.parksafe-sprite-icon) {
   width: 15px;
 }
 
@@ -1047,7 +1047,7 @@ onMounted(async () => {
   text-decoration: none;
 }
 
-.manage-link .parkly-sprite-icon {
+.manage-link .parksafe-sprite-icon {
   width: 13px;
 }
 
@@ -1066,7 +1066,7 @@ onMounted(async () => {
   margin-bottom: 13px;
 }
 
-.empty-illustration .parkly-sprite-icon {
+.empty-illustration .parksafe-sprite-icon {
   width: 25px;
 }
 
@@ -1095,7 +1095,7 @@ onMounted(async () => {
   font-size: 11px;
 }
 
-.notice-banner .parkly-sprite-icon {
+.notice-banner .parksafe-sprite-icon {
   width: 16px;
 }
 
@@ -1418,7 +1418,7 @@ onMounted(async () => {
   background: var(--color-surface-subtle);
 }
 
-.vehicle-type-icon :deep(.parkly-sprite-icon) {
+.vehicle-type-icon :deep(.parksafe-sprite-icon) {
   width: 19px;
   height: 19px;
 }
@@ -1442,7 +1442,7 @@ onMounted(async () => {
   background: var(--color-surface);
 }
 
-.vehicle-type-check :deep(.parkly-sprite-icon) {
+.vehicle-type-check :deep(.parksafe-sprite-icon) {
   width: 12px;
   height: 12px;
 }
@@ -1485,7 +1485,7 @@ onMounted(async () => {
   line-height: 1.55;
 }
 
-.approval-disclaimer .parkly-sprite-icon {
+.approval-disclaimer .parksafe-sprite-icon {
   width: 17px;
   flex: 0 0 17px;
   color: var(--color-primary);
@@ -1522,7 +1522,7 @@ onMounted(async () => {
   border-top: 1px solid var(--color-border);
 }
 
-.modal-actions :deep(.parkly-button) {
+.modal-actions :deep(.parksafe-button) {
   min-width: 118px;
 }
 
@@ -1584,7 +1584,7 @@ onMounted(async () => {
     align-items: flex-start;
   }
 
-  .page-heading-row :deep(.parkly-button) {
+  .page-heading-row :deep(.parksafe-button) {
     padding-inline: 11px;
     font-size: 10px;
   }
@@ -1624,7 +1624,7 @@ onMounted(async () => {
     flex-basis: 30px;
   }
 
-  .modal-actions :deep(.parkly-button) {
+  .modal-actions :deep(.parksafe-button) {
     min-width: 0;
     flex: 1;
   }

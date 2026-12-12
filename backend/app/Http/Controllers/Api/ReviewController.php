@@ -117,7 +117,7 @@ class ReviewController extends Controller
             'rating' => (int) $validated['rating'],
             'title' => isset($validated['title']) ? strip_tags(trim($validated['title'])) : null,
             'body' => strip_tags(trim($validated['body'])),
-            'reviewer_name' => $user->name ?? 'Parkly Driver',
+            'reviewer_name' => $user->name ?? 'ParkSafe Driver',
             'vehicle_type' => $validated['vehicle_type'] ?? null,
             'visit_at' => $completedBooking->created_at,
             'status' => 'published',

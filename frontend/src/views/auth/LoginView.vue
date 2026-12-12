@@ -38,7 +38,7 @@ onMounted(() => {
   if (route.query.google === 'failed') {
     errors.general = 'Google sign-in was canceled or could not be verified. Please try again.'
   } else if (route.query.account === 'inactive') {
-    errors.general = 'Your operator account is inactive. Please contact Parkly support.'
+    errors.general = 'Your operator account is inactive. Please contact ParkSafe support.'
   }
 })
 

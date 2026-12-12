@@ -14,8 +14,8 @@
  */
 import { ref, computed, onMounted, nextTick } from 'vue'
 import AppButton from '../common/AppButton.vue'
-import ParklyMap from '../parking/ParklyMap.vue'
-import ParklyChatInterface from '../chat/ParklyChatInterface.vue'
+import ParkSafeMap from '../parking/ParkSafeMap.vue'
+import ParkSafeChatInterface from '../chat/ParkSafeChatInterface.vue'
 import { useSearchFiltersStore } from '../../stores/searchFilters'
 import { useRouter } from 'vue-router'
 import {
@@ -24,7 +24,7 @@ import {
   dhakaAreaMap,
 } from '../../data/dhakaFacilities'
 import { useStreetImagery } from '../../composables/useStreetImagery'
-import { sendAskParklyMessage } from '../../services/parklyAiService'
+import { sendAskParkSafeMessage } from '../../services/parksafeAiService'
 
 const router = useRouter()
 const { loadPhotosForFacilities, getPhotoForFacility, getSourceForFacility } = useStreetImagery()
@@ -223,7 +223,7 @@ async function handleAiSubmit() {
 
   try {
     const history = aiMessages.value.map((m) => ({ role: m.role, content: m.content }))
-    const { reply, facilities } = await sendAskParklyMessage(history)
+    const { reply, facilities } = await sendAskParkSafeMessage(history)
     aiMessages.value.push({
       id: Date.now() + 1,
       role: 'assistant',
@@ -358,7 +358,7 @@ function openFacilityDetails(id) {
               @click="isAiMode = true"
             >
               <span class="ai-sparkle-dot"></span>
-              Ask Parkly AI
+              Ask ParkSafe AI
             </button>
           </div>
 
@@ -485,8 +485,8 @@ function openFacilityDetails(id) {
             </AppButton>
           </div>
 
-          <!-- Mode 2: Redesigned Ask Parkly AI Chat Interface -->
-          <ParklyChatInterface
+          <!-- Mode 2: Redesigned Ask ParkSafe AI Chat Interface -->
+          <ParkSafeChatInterface
             v-else
             :show-tabs="false"
             @ai-search="(q) => emit('aiSearch', q)"
@@ -571,7 +571,7 @@ function openFacilityDetails(id) {
 
         <!-- RIGHT COLUMN: Interactive Map (Only displays pins when search is active) -->
         <div class="map-column">
-          <ParklyMap
+          <ParkSafeMap
             ref="mapRef"
             :facilities="displayedMapFacilities"
             :selected-facility-id="selectedFacilityId"

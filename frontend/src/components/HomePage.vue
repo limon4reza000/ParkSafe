@@ -3,7 +3,7 @@
  * HomePage Component
  * Orchestrates the full redesigned homepage experience per Master Prompt:
  * 1. HeroSection (Visual design kept, honest copy updated)
- * 2. SearchWidget (Direct Search + Ask Parkly AI with 3D Map)
+ * 2. SearchWidget (Direct Search + Ask ParkSafe AI with 3D Map)
  * 3. TrustStrip (Registered facilities, reported slots, live API stats)
  * 4. JourneyStory (600vh signature scroll parallax story with 6 steps)
  * 5. AISearchShowcase (Prompt examples, extracted chips, DB cards, what AI does/doesn't do)
@@ -55,7 +55,7 @@ function handleAiSearch(query) {
 </script>
 
 <template>
-  <main class="parkly-homepage">
+  <main class="parksafe-homepage">
     <!-- Active Toast Feedback Notification -->
     <transition name="toast-slide">
       <div v-if="activeFeedback" class="feedback-toast" role="status">
@@ -76,7 +76,7 @@ function handleAiSearch(query) {
       <a href="#area-covered">Coverage map <span aria-hidden="true">&#8600;</span></a>
     </nav>
 
-    <!-- 2. Search & Map Widget (Direct Search & Ask Parkly AI) -->
+    <!-- 2. Search & Map Widget (Direct Search & Ask ParkSafe AI) -->
     <SearchWidget
       @search="handleSearch"
       @aiSearch="handleAiSearch"
@@ -96,7 +96,7 @@ function handleAiSearch(query) {
 
 
 
-    <!-- 11. Area Covered Map (Dhaka City Coverage with Parkly Pins) -->
+    <!-- 11. Area Covered Map (Dhaka City Coverage with ParkSafe Pins) -->
     <AreaCoveredMap />
     <PrivacyAndSafety />
 
@@ -109,7 +109,7 @@ function handleAiSearch(query) {
 </template>
 
 <style scoped>
-.parkly-homepage {
+.parksafe-homepage {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -118,23 +118,23 @@ function handleAiSearch(query) {
 }
 
 /* Homepage spacing and type scale. */
-.parkly-homepage {
+.parksafe-homepage {
   --home-width: 76rem;
   --home-gutter: clamp(18px, 5vw, 72px);
 }
 
-.parkly-homepage :deep(:is(.search-widget-section, .booking-invoice-section,
+.parksafe-homepage :deep(:is(.search-widget-section, .booking-invoice-section,
   .for-operators-section, .dhaka-coverage-section, .privacy-safety-section,
-  .area-covered-section, .parkly-faq-section, .final-cta-section)) {
+  .area-covered-section, .parksafe-faq-section, .final-cta-section)) {
   padding: clamp(24px, 3vw, 46px) var(--home-gutter);
 }
-.parkly-homepage :deep(:is(.booking-container, .operators-container, .coverage-container,
+.parksafe-homepage :deep(:is(.booking-container, .operators-container, .coverage-container,
   .safety-container, .area-container, .faq-container, .cta-container, .search-widget-container)) {
   width: 100%;
   max-width: var(--home-width);
 }
-.parkly-homepage :deep(.section-header),
-.parkly-homepage :deep(.discovery-header) {
+.parksafe-homepage :deep(.section-header),
+.parksafe-homepage :deep(.discovery-header) {
   max-width: none;
   align-items: start;
   text-align: start;
@@ -143,86 +143,86 @@ function handleAiSearch(query) {
   border-top: 1px solid var(--color-border);
   margin-bottom: clamp(14px, 2vw, 26px);
 }
-.parkly-homepage :deep(:is(.section-title, .discovery-title, .faq-serif-heading, .cta-title)) {
+.parksafe-homepage :deep(:is(.section-title, .discovery-title, .faq-serif-heading, .cta-title)) {
   font: 500 clamp(2.1rem, 4vw, 3.8rem)/1.04 var(--font-display);
   letter-spacing: -.045em;
   text-wrap: balance;
 }
-.parkly-homepage :deep(.hero-headline) {
+.parksafe-homepage :deep(.hero-headline) {
   font-size: clamp(3rem, 6vw, 5.5rem);
   line-height: .99;
 }
-.parkly-homepage :deep(.hero-description) { max-width: 37ch; }
-.parkly-homepage :deep(.pillars-grid) { gap: clamp(16px, 2.6vw, 38px); }
-.parkly-homepage :deep(:is(.process-row, .op-feature-item, .table-data-row)) {
+.parksafe-homepage :deep(.hero-description) { max-width: 37ch; }
+.parksafe-homepage :deep(.pillars-grid) { gap: clamp(16px, 2.6vw, 38px); }
+.parksafe-homepage :deep(:is(.process-row, .op-feature-item, .table-data-row)) {
   border-bottom: 1px solid var(--color-border);
   padding-block: clamp(14px, 2vw, 24px);
 }
-.parkly-homepage :deep(.cta-stadium-card) {
+.parksafe-homepage :deep(.cta-stadium-card) {
   border: none;
   border-radius: 20px;
   padding: clamp(28px, 5vw, 72px);
 }
 @media (min-width: 900px) {
-  .parkly-homepage :deep(.section-header.is-centered) {
+  .parksafe-homepage :deep(.section-header.is-centered) {
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(200px, .8fr);
     column-gap: clamp(24px, 4vw, 64px);
     align-items: end;
   }
-  .parkly-homepage :deep(.section-header.is-centered .section-eyebrow) { grid-column: 1 / -1; }
-  .parkly-homepage :deep(.section-subtitle) { max-width: 48ch; }
-  .parkly-homepage :deep(.cta-stadium-card) {
+  .parksafe-homepage :deep(.section-header.is-centered .section-eyebrow) { grid-column: 1 / -1; }
+  .parksafe-homepage :deep(.section-subtitle) { max-width: 48ch; }
+  .parksafe-homepage :deep(.cta-stadium-card) {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 16px 40px;
   }
-  .parkly-homepage :deep(.cta-buttons) { grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0; }
-  .parkly-homepage :deep(.cta-sub) { grid-column: 1; }
+  .parksafe-homepage :deep(.cta-buttons) { grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0; }
+  .parksafe-homepage :deep(.cta-sub) { grid-column: 1; }
 }
 
-.parkly-homepage :deep(.split-discovery-grid) {
+.parksafe-homepage :deep(.split-discovery-grid) {
   padding: clamp(10px, 1.8vw, 24px);
   border: 1px solid var(--color-border);
   border-radius: 24px;
   box-shadow: 0 16px 48px -36px rgba(7, 45, 35, .35);
 }
-.parkly-homepage :deep(.map-column) {
+.parksafe-homepage :deep(.map-column) {
   min-width: 0;
   border-radius: 14px;
 }
-.parkly-homepage :deep(.vehicle-class-pills) { justify-content: flex-start; }
-.parkly-homepage :deep(:is(.process-num, .op-num)) {
+.parksafe-homepage :deep(.vehicle-class-pills) { justify-content: flex-start; }
+.parksafe-homepage :deep(:is(.process-num, .op-num)) {
   font-family: var(--font-mono);
   font-size: .875rem;
   letter-spacing: .04em;
 }
-.parkly-homepage :deep(.faq-intro-col) {
+.parksafe-homepage :deep(.faq-intro-col) {
   background: #103e35;
   border-radius: 18px;
 }
-.parkly-homepage :deep(.faq-intro-col :is(.faq-serif-heading, .faq-inline-link)) { color: white; }
-.parkly-homepage :deep(.faq-intro-col :is(.faq-mono-eyebrow, .faq-intro-desc)) { color: #d3eee4; }
-.parkly-homepage :deep(.dhaka-real-map-frame) {
+.parksafe-homepage :deep(.faq-intro-col :is(.faq-serif-heading, .faq-inline-link)) { color: white; }
+.parksafe-homepage :deep(.faq-intro-col :is(.faq-mono-eyebrow, .faq-intro-desc)) { color: #d3eee4; }
+.parksafe-homepage :deep(.dhaka-real-map-frame) {
   border-radius: 16px;
   height: clamp(320px, 54svh, 580px);
 }
 @media (min-width: 992px) {
-  .parkly-homepage :deep(.split-discovery-grid) {
+  .parksafe-homepage :deep(.split-discovery-grid) {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: clamp(20px, 2.5vw, 36px);
   }
-  .parkly-homepage :deep(.discovery-header) {
+  .parksafe-homepage :deep(.discovery-header) {
     display: grid;
     grid-template-columns: 1fr minmax(220px, 34%);
     align-items: end;
   }
-  .parkly-homepage :deep(.discovery-header .eyebrow) { grid-column: 1 / -1; }
+  .parksafe-homepage :deep(.discovery-header .eyebrow) { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
-  .parkly-homepage :deep(.split-discovery-grid) { padding: 0; border: 0; box-shadow: none; }
-  .parkly-homepage :deep(.map-column) { min-height: 320px; }
-  .parkly-homepage :deep(.faq-intro-col) { padding: 26px 20px; }
+  .parksafe-homepage :deep(.split-discovery-grid) { padding: 0; border: 0; box-shadow: none; }
+  .parksafe-homepage :deep(.map-column) { min-height: 320px; }
+  .parksafe-homepage :deep(.faq-intro-col) { padding: 26px 20px; }
 }
 
 .home-shortcuts {
@@ -245,13 +245,13 @@ function handleAiSearch(query) {
 .home-shortcuts a + a { border-inline-start: 1px solid var(--color-border); }
 .home-shortcuts span { color: var(--color-primary); transition: transform .2s ease; }
 .home-shortcuts a:is(:hover, :focus-visible) span { transform: translate(2px, 2px); }
-.parkly-homepage :deep(.story-static-header),
-.parkly-homepage :deep(.deck-static-header) { padding-block: clamp(22px, 3vw, 40px) 12px; }
-.parkly-homepage :deep(.editorial-booking-grid) { margin-bottom: 24px; gap: clamp(18px, 3vw, 36px); }
-.parkly-homepage :deep(:is(.safety-container, .area-container)) { gap: 14px; }
+.parksafe-homepage :deep(.story-static-header),
+.parksafe-homepage :deep(.deck-static-header) { padding-block: clamp(22px, 3vw, 40px) 12px; }
+.parksafe-homepage :deep(.editorial-booking-grid) { margin-bottom: 24px; gap: clamp(18px, 3vw, 36px); }
+.parksafe-homepage :deep(:is(.safety-container, .area-container)) { gap: 14px; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .parkly-homepage :deep(:is(.process-row, .policy-notched-item, .op-feature-item)) {
+    .parksafe-homepage :deep(:is(.process-row, .policy-notched-item, .op-feature-item)) {
       animation: home-arrive linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 85%;

@@ -2,7 +2,7 @@ import { ref } from 'vue'
 
 export const footerConfig = {
   brand: {
-    name: 'Parkly',
+    name: 'ParkSafe',
     tagline: 'Find, compare and book parking in Dhaka.',
     description: 'Dhaka-first parking discovery and booking. Reported availability, server-calculated fees, digital invoices.',
     ctaText: 'Find Parking',
@@ -14,7 +14,7 @@ export const footerConfig = {
     isSandbox: import.meta.env.VITE_PAYMENT_SANDBOX_MODE !== 'false',
   },
   contactInfo: {
-    email: import.meta.env.VITE_CONTACT_EMAIL || 'support@parkly.com.bd',
+    email: import.meta.env.VITE_CONTACT_EMAIL || 'support@parksafe.com.bd',
     phone: import.meta.env.VITE_CONTACT_PHONE || '+880 1700-000000',
     hours: 'Sun – Thu, 9:00 AM – 6:00 PM BST',
   },

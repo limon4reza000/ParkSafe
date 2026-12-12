@@ -24,7 +24,7 @@ const stats = [
     <aside class="sidebar">
       <a href="/" class="brand">
         <span class="brand-icon">P</span>
-        <span>parkly<span class="brand-dot">.</span></span>
+        <span>parksafe<span class="brand-dot">.</span></span>
       </a>
 
       <div class="sidebar-label">MENU</div>
@@ -47,12 +47,12 @@ const stats = [
           <div class="help-icon">?</div>
           <h4>Need some help?</h4>
           <p>We're here to help you with your parking experience.</p>
-          <a href="mailto:support@parkly.com">Contact Support →</a>
+          <a href="mailto:support@parksafe.com">Contact Support →</a>
         </div>
 
         <div class="sidebar-footer">
           <span class="status-dot"></span>
-          Parkly is ready for you
+          ParkSafe is ready for you
         </div>
       </div>
     </aside>
@@ -73,7 +73,7 @@ const stats = [
           <div class="profile">
             <div class="avatar">U</div>
             <div class="profile-info">
-              <strong>Parkly User</strong>
+              <strong>ParkSafe User</strong>
               <span>Customer</span>
             </div>
             <span class="profile-arrow">⌄</span>
@@ -83,7 +83,7 @@ const stats = [
 
       <section class="welcome-section">
         <div>
-          <p class="welcome-label">YOUR PARKLY SPACE</p>
+          <p class="welcome-label">YOUR PARKSAFE SPACE</p>
           <h2>Welcome back! <span>👋</span></h2>
           <p class="welcome-description">
             Manage your parking activities and find your next parking spot.
@@ -131,7 +131,7 @@ const stats = [
               Your parking bookings will appear here once you make your first reservation.
             </p>
             <button class="primary-button" @click="activeMenu = 'Overview'">
-              Explore Parkly
+              Explore ParkSafe
             </button>
           </div>
         </article>
@@ -183,7 +183,7 @@ const stats = [
       </section>
 
       <footer class="dashboard-footer">
-        <span>© 2026 Parkly. All rights reserved.</span>
+        <span>© 2026 ParkSafe. All rights reserved.</span>
         <span>Making parking simpler.</span>
       </footer>
     </main>

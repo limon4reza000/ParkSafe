@@ -1,29 +1,29 @@
-# Parkly — Technical Requirements Document (TRD)
+# ParkSafe — Technical Requirements Document (TRD)
 
-**Project:** Parkly: An AI-Powered Parking Discovery and Booking Platform  
+**Project:** ParkSafe: An AI-Powered Parking Discovery and Booking Platform  
 **Course:** SE 331 — Software Engineering Design Capstone Project  
 **Institution:** Department of Software Engineering, Daffodil International University  
 **Document version:** 1.0  
 **Status:** Technical blueprint / draft for team approval  
 **Target delivery:** 12 weeks  
 **Primary product:** Responsive web application  
-**Companion document:** `Parkly_PRD.md`  
+**Companion document:** `ParkSafe_PRD.md`  
 
 ---
 
 ## 1. Purpose and How to Use This Document
 
-This TRD defines the proposed technical architecture, stack, conventions, data model, API boundaries, external integrations, security requirements, testing strategy, and implementation sequence for Parkly. It is intended to be read by all three developers and by AI coding agents before they generate or modify code.
+This TRD defines the proposed technical architecture, stack, conventions, data model, API boundaries, external integrations, security requirements, testing strategy, and implementation sequence for ParkSafe. It is intended to be read by all three developers and by AI coding agents before they generate or modify code.
 
-The Product Requirements Document (PRD) describes **what Parkly must do**. This document describes **how the team should implement it**.
+The Product Requirements Document (PRD) describes **what ParkSafe must do**. This document describes **how the team should implement it**.
 
 ### 1.1 Source-of-truth order
 
 When implementation details conflict, use this order:
 
 1. Explicit decisions approved by the project team and supervisor.
-2. `Parkly_PRD.md` for product scope and required behavior.
-3. `Parkly_TRD.md` for the technical blueprint.
+2. `ParkSafe_PRD.md` for product scope and required behavior.
+3. `ParkSafe_TRD.md` for the technical blueprint.
 4. Existing implementation and comments, only when they agree with the approved documents.
 
 Do not silently broaden the scope. A coding agent must identify a contradiction or missing decision, explain the impact, and ask for confirmation when the decision changes product behavior, data semantics, payment behavior, or security.
@@ -38,9 +38,9 @@ This document distinguishes between:
 
 ### 1.3 Core product boundaries
 
-Parkly is a web-based parking discovery and booking platform for a limited set of registered parking facilities. It supports GPS or manual location search, map and list results, facility details, vehicle and duration selection, fee calculation, booking, a payment prototype, digital invoice/confirmation, administrative management, manual availability updates, and Gemini-powered natural-language requirement extraction/recommendations.
+ParkSafe is a web-based parking discovery and booking platform for a limited set of registered parking facilities. It supports GPS or manual location search, map and list results, facility details, vehicle and duration selection, fee calculation, booking, a payment prototype, digital invoice/confirmation, administrative management, manual availability updates, and Gemini-powered natural-language requirement extraction/recommendations.
 
-The system **must not** claim that Google Maps or Gemini supplies authoritative parking-slot availability. Recorded availability and prices come from Parkly database records maintained by an authorized administrator or participating operator.
+The system **must not** claim that Google Maps or Gemini supplies authoritative parking-slot availability. Recorded availability and prices come from ParkSafe database records maintained by an authorized administrator or participating operator.
 
 The current scope excludes camera/CCTV vehicle detection, hardware occupancy sensors, a custom-trained machine-learning model, automatic gates, nationwide facility integration, mandatory QR scanning, ratings/reviews, and a native mobile app.
 
@@ -57,7 +57,7 @@ Use a **separated frontend and backend** in one Git repository (monorepo):
 - **Database:** MySQL-compatible relational database. For local development, reuse the database included with XAMPP, which is typically MariaDB. Laravel connects through its MySQL-compatible driver; test against the actual installed version.
 - **ORM and schema:** Laravel Eloquent ORM and Laravel migrations.
 - **HTTP client:** Axios in the frontend; Laravel HTTP Client for server-side external API calls.
-- **Maps:** Google Maps JavaScript API for map rendering; Places API where needed for place autocomplete/search. Use Parkly database coordinates for registered facility markers.
+- **Maps:** Google Maps JavaScript API for map rendering; Places API where needed for place autocomplete/search. Use ParkSafe database coordinates for registered facility markers.
 - **AI:** Google Gemini API called from Laravel, never directly from browser code.
 - **Payments:** SSLCOMMERZ sandbox, if account and sandbox access are available. Server-side validation is required.
 - **Invoice:** HTML invoice/confirmation view plus a downloadable PDF if a compatible Laravel PDF package is adopted.
@@ -97,7 +97,7 @@ External services:
 2. Laravel is responsible for validation, access control, authoritative business rules, fee calculation, availability validation, booking state changes, and external secret-bearing API calls.
 3. The database is the source of truth for registered facilities, configured prices, recorded availability, booking details, and payment state.
 4. Gemini interprets natural-language input into structured requirements. Laravel performs the actual facility lookup and matching.
-5. Google Maps provides mapping and place/geocoding functions; it must not be used as the source of Parkly availability or price records.
+5. Google Maps provides mapping and place/geocoding functions; it must not be used as the source of ParkSafe availability or price records.
 6. The payment provider's validated server-side response, not the browser's return URL alone, determines whether a payment is successful.
 7. The frontend must never be trusted to submit a valid price or available-slot count. The backend re-calculates/re-validates these values.
 
@@ -172,7 +172,7 @@ Implementation policy:
 Use a single GitHub repository with independent frontend and backend folders:
 
 ```text
-parkly-parking-platform/
+parksafe-parking-platform/
 ├── README.md
 ├── PRD.md
 ├── TRD.md
@@ -287,7 +287,7 @@ Recommended development dependencies include the Vue language tooling extension 
 
 | Route | Page | Access | Purpose |
 |---|---|---|---|
-| `/` | Landing page | Public | Introduce Parkly and start a search |
+| `/` | Landing page | Public | Introduce ParkSafe and start a search |
 | `/search` | Parking search | Public | Choose location and view map/list results |
 | `/parking/:id` | Parking detail | Public | Review details, price, vehicle support and recorded availability |
 | `/booking/:id/review` | Booking review | Public/guest flow | Select vehicle/duration, display authoritative quote, enter required details |
@@ -313,8 +313,8 @@ Do not automatically retry non-idempotent booking/payment requests without an id
 
 - Browser geolocation is requested only after the user chooses the GPS option.
 - Manual location is always available as an alternative.
-- Use registered facility latitude/longitude from Parkly's own database to place bookable parking markers.
-- Places API can help users search for/resolve a location, but an external place is not a bookable Parkly facility unless it has been registered and approved in the Parkly database.
+- Use registered facility latitude/longitude from ParkSafe's own database to place bookable parking markers.
+- Places API can help users search for/resolve a location, but an external place is not a bookable ParkSafe facility unless it has been registered and approved in the ParkSafe database.
 - Use a lazy-loaded map component so non-map pages do not need to initialize Google Maps.
 - Display a clear fallback if the Maps API is unavailable or the key/quota is invalid. Search results should remain usable as a list when possible.
 - Restrict the Maps browser key by allowed referrers and enabled APIs. Never use a server API key in browser code.
@@ -439,7 +439,7 @@ A hierarchical parent relation avoids duplicating every level in each facility r
 
 ### 7.4 `parking_facilities`
 
-Purpose: store the registered facilities that can appear as Parkly bookable results.
+Purpose: store the registered facilities that can appear as ParkSafe bookable results.
 
 Suggested fields:
 
@@ -458,7 +458,7 @@ Rules:
 - An active/bookable facility should have enough required data to identify its location and pricing.
 - Latitude must be in `[-90, 90]` and longitude in `[-180, 180]`.
 - Disabling a facility must not erase historical bookings.
-- Keep coordinates separate from a Google Place ID; one identifies Parkly's registered facility record, the other identifies an external mapping-service place when used.
+- Keep coordinates separate from a Google Place ID; one identifies ParkSafe's registered facility record, the other identifies an external mapping-service place when used.
 
 ### 7.5 `vehicle_types`
 
@@ -676,7 +676,7 @@ Illustrative response:
 }
 ```
 
-Data above is an example only. Never hardcode the sample facility, price, distance or availability as real Parkly data.
+Data above is an example only. Never hardcode the sample facility, price, distance or availability as real ParkSafe data.
 
 ### 8.4 Booking quote example
 
@@ -791,7 +791,7 @@ For a small prototype dataset, compute distance using stored latitude/longitude 
 
 ### 9.3 Google Maps responsibilities
 
-- Render the map and markers for Parkly facility records.
+- Render the map and markers for ParkSafe facility records.
 - Optionally use Places API for autocomplete, place resolution, and location-related search support.
 - Keep Google API key restrictions and billing/quota awareness in the setup docs.
 - Respect the provider's current rules for storing/caching and displaying place data.
@@ -803,7 +803,7 @@ For a small prototype dataset, compute distance using stored latitude/longitude 
 
 ### 10.1 Responsibility boundary
 
-Gemini has one bounded role: **understand natural-language parking requests and extract structured search requirements**. The application's own code filters and ranks registered Parkly records. Gemini does not create facility records, fabricate slot counts/prices, calculate authoritative payment amounts, confirm a booking, or change database state by itself.
+Gemini has one bounded role: **understand natural-language parking requests and extract structured search requirements**. The application's own code filters and ranks registered ParkSafe records. Gemini does not create facility records, fabricate slot counts/prices, calculate authoritative payment amounts, confirm a booking, or change database state by itself.
 
 ### 10.2 Server-side integration
 
@@ -848,7 +848,7 @@ Do not use an unexplained AI-generated score as the only ranking mechanism. Docu
 
 - If Gemini times out, returns invalid JSON, is rate limited, or is unavailable, show that AI search is temporarily unavailable.
 - Keep ordinary GPS/manual search operational whenever possible.
-- Never show a generated facility that did not come from Parkly's database.
+- Never show a generated facility that did not come from ParkSafe's database.
 - If availability is missing or old, communicate the limitation; do not claim the space is definitely available.
 - Rate-limit the endpoint and cap request text length to prevent abuse/cost spikes.
 - Avoid logging raw natural-language text if it includes personal information; use safe structured diagnostic logging.
@@ -939,7 +939,7 @@ Use SSLCOMMERZ sandbox only if access is available and the core workflow is stab
 
 Generate invoice/confirmation data from the persisted booking and verified payment record. At minimum include:
 
-- Parkly branding.
+- ParkSafe branding.
 - Unique booking reference.
 - Facility name/address.
 - Vehicle type.
@@ -1019,7 +1019,7 @@ All `VITE_*` values are public at build time. The Maps key may be used in the br
 ### 16.2 Backend `.env.example`
 
 ```dotenv
-APP_NAME=Parkly
+APP_NAME=ParkSafe
 APP_ENV=local
 APP_DEBUG=true
 APP_URL=http://127.0.0.1:8000
@@ -1224,7 +1224,7 @@ Apache from XAMPP is not necessarily required for `php artisan serve`, but the X
 
 Before full features, implement and verify this narrow vertical slice:
 
-1. Create the Laravel backend and connect to the empty Parkly database.
+1. Create the Laravel backend and connect to the empty ParkSafe database.
 2. Add migrations and seed a few clearly labelled demo facilities, vehicle types, prices and recorded availability.
 3. Add `GET /api/v1/parking-facilities` with validation and a JSON response.
 4. Create Vue frontend and configure Axios base URL.
@@ -1287,7 +1287,7 @@ The proposal/PRD do not settle the following technical/business details. The tea
 
 ## 23. Instructions for AI Coding Agents
 
-Any AI agent (including VS Code Agent mode/Copilot) working on Parkly must follow these instructions:
+Any AI agent (including VS Code Agent mode/Copilot) working on ParkSafe must follow these instructions:
 
 1. Read `PRD.md` and `TRD.md` before implementing a feature.
 2. Inspect the repository, `package.json`, `composer.json`, lockfiles, `.env.example`, migrations and current Git status before changing anything.
@@ -1332,4 +1332,4 @@ The links below provide technical guidance. Use the documentation matching the v
 
 ### Source and currency note
 
-This TRD was prepared from the Parkly project proposal and PRD available at the time of writing, with current official technical documentation links provided for implementation checks. Version numbers, provider availability, API pricing/quotas, and exact authentication/payment integration details should be verified when the team starts the corresponding implementation. The team's checked-in dependency lockfiles and approved implementation decisions must define the exact versions used by the final prototype.
+This TRD was prepared from the ParkSafe project proposal and PRD available at the time of writing, with current official technical documentation links provided for implementation checks. Version numbers, provider availability, API pricing/quotas, and exact authentication/payment integration details should be verified when the team starts the corresponding implementation. The team's checked-in dependency lockfiles and approved implementation decisions must define the exact versions used by the final prototype.

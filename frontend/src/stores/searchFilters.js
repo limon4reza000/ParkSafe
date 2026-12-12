@@ -1,6 +1,6 @@
 /**
  * Single source of truth for Dhaka-centered search filters
- * Supports Direct Search and Ask Parkly AI.
+ * Supports Direct Search and Ask ParkSafe AI.
  * Cascades: District -> Thana -> Area (Division removed as product is Dhaka-only).
  * Syncs with URL search parameters and localStorage.
  */
@@ -184,7 +184,7 @@ export const useSearchFiltersStore = defineStore('searchFilters', () => {
       (err) => {
         isDetectingGps.value = false
         isGpsActive.value = false
-        console.error('Parkly Geolocation error:', err)
+        console.error('ParkSafe Geolocation error:', err)
 
         if (err.code === 1) { // PERMISSION_DENIED
           gpsStatus.value = 'denied'

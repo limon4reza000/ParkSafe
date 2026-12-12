@@ -8,13 +8,13 @@ defineProps({
 </script>
 
 <template>
-  <svg class="parkly-sprite-icon" aria-hidden="true">
+  <svg class="parksafe-sprite-icon" aria-hidden="true">
     <use :href="`#i-${name}`" />
   </svg>
 </template>
 
 <style scoped>
-.parkly-sprite-icon {
+.parksafe-sprite-icon {
   width: 1em;
   height: 1em;
   stroke: currentColor;

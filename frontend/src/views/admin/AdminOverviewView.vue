@@ -431,7 +431,7 @@ const exportReport = () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `parkly-overview-${period.value}.csv`;
+  a.download = `parksafe-overview-${period.value}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 };

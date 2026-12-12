@@ -1,6 +1,6 @@
 <script setup>
 /**
- * Main Application Shell for Parkly Frontend
+ * Main Application Shell for ParkSafe Frontend
  * Renders the unified Navbar across all routes
  * and Footer on standard routes.
  */
@@ -39,7 +39,7 @@ function handleNavigate(targetId) {
 </script>
 
 <template>
-  <div class="parkly-app" :class="{ 'is-auth-view': isAuthRoute }">
+  <div class="parksafe-app" :class="{ 'is-auth-view': isAuthRoute }">
     <!-- App Entrance / Refresh Loading Animation -->
     <AppSplashScreen />
 
@@ -60,7 +60,7 @@ function handleNavigate(targetId) {
 </template>
 
 <style scoped>
-.parkly-app {
+.parksafe-app {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -71,7 +71,7 @@ function handleNavigate(targetId) {
   position: relative;
 }
 
-.parkly-app.is-auth-view {
+.parksafe-app.is-auth-view {
   min-height: 100vh;
   min-height: 100dvh;
 }

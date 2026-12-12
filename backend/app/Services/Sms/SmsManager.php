@@ -21,7 +21,7 @@ class SmsManager implements SmsGatewayInterface
                     'sid' => env('SSLWIRELESS_SID'),
                     'msisdn' => $phone,
                     'sms' => $message,
-                    'csms_id' => uniqid('parkly_'),
+                    'csms_id' => uniqid('parksafe_'),
                 ]);
                 if (!$res->successful()) {
                     $status = 'failed';
@@ -32,7 +32,7 @@ class SmsManager implements SmsGatewayInterface
                     'api_key' => env('BULKSMSBD_API_KEY'),
                     'type' => 'text',
                     'number' => $phone,
-                    'senderid' => env('BULKSMSBD_SENDER_ID', 'Parkly'),
+                    'senderid' => env('BULKSMSBD_SENDER_ID', 'ParkSafe'),
                     'message' => $message,
                 ]);
                 if (!$res->successful()) {
@@ -40,12 +40,12 @@ class SmsManager implements SmsGatewayInterface
                     $error = $res->body();
                 }
             } else {
-                Log::info("[Parkly SMS ({$driver})] To {$phone}: {$message}");
+                Log::info("[ParkSafe SMS ({$driver})] To {$phone}: {$message}");
             }
         } catch (\Throwable $e) {
             $status = 'failed';
             $error = $e->getMessage();
-            Log::warning("[Parkly SMS Error] {$e->getMessage()}");
+            Log::warning("[ParkSafe SMS Error] {$e->getMessage()}");
         }
 
         try {

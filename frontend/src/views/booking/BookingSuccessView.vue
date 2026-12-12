@@ -67,7 +67,7 @@ const durationHours = computed(() => {
 })
 
 function addToCalendar() {
-  const title = `Parkly Reservation - ${booking.value?.parking_facility?.name || booking.value?.parkingFacility?.name || 'Parking'}`
+  const title = `ParkSafe Reservation - ${booking.value?.parking_facility?.name || booking.value?.parkingFacility?.name || 'Parking'}`
   const details = `Booking Ref: ${booking.value?.booking_reference}\nVehicle: ${booking.value?.vehicle_plate_number}\nFacility: ${booking.value?.parking_facility?.name}`
   const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details)}`
   window.open(url, '_blank')
@@ -247,7 +247,7 @@ onMounted(loadConfirmation)
             <div class="pass-card-header">
               <div class="pass-brand-title">
                 <span class="pass-p-logo">P</span>
-                <span>Parkly</span>
+                <span>ParkSafe</span>
               </div>
               <span class="pass-sub-title">Digital Parking Pass</span>
             </div>
@@ -256,7 +256,7 @@ onMounted(loadConfirmation)
               <!-- High-res dynamic QR code box -->
               <div class="qr-code-box">
                 <img
-                  :src="`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(booking.booking_reference || 'PARKLY-PASS')}&color=0f172a`"
+                  :src="`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(booking.booking_reference || 'PARKSAFE-PASS')}&color=0f172a`"
                   alt="Parking QR Gate Pass"
                   class="qr-img"
                 />

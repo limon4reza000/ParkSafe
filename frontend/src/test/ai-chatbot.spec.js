@@ -1,12 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import {
-  sendAskParklyMessage,
+  sendAskParkSafeMessage,
   selectCostOptimalPlan,
   getKeysForProvider,
   clearKeyCooldowns,
-} from '../services/parklyAiService'
+} from '../services/parksafeAiService'
 
-describe('Ask Parkly AI Conversational Intent & Safety', () => {
+describe('Ask ParkSafe AI Conversational Intent & Safety', () => {
   beforeEach(() => {
     vi.restoreAllMocks()
     // Simulate offline/fallback LLM so deterministic grounded rules are tested directly
@@ -14,13 +14,13 @@ describe('Ask Parkly AI Conversational Intent & Safety', () => {
   })
 
   it('returns a natural greeting with zero facility cards for "hi"', async () => {
-    const res = await sendAskParklyMessage([{ role: 'user', content: 'hi' }])
+    const res = await sendAskParkSafeMessage([{ role: 'user', content: 'hi' }])
     expect(res.facilities).toEqual([])
     expect(res.reply).toBeTruthy()
   })
 
   it('returns real Dhaka facility cards when user asks for parking in Mirpur for an SUV', async () => {
-    const res = await sendAskParklyMessage([
+    const res = await sendAskParkSafeMessage([
       { role: 'user', content: 'Parking in Mirpur 10 for an SUV for 2 hours' },
     ])
     expect(res.facilities.length).toBeGreaterThan(0)
@@ -60,7 +60,7 @@ describe('Ask Parkly AI Conversational Intent & Safety', () => {
         }),
       })
 
-    const res = await sendAskParklyMessage([{ role: 'user', content: 'hi' }])
+    const res = await sendAskParkSafeMessage([{ role: 'user', content: 'hi' }])
     expect(fetchMock).toHaveBeenCalledTimes(2)
     expect(res.reply).toBe('Hello! Failover succeeded.')
   })

@@ -83,12 +83,12 @@ watch(
 
 onMounted(() => {
   syncOperatorAvatar()
-  window.addEventListener('parkly-avatar-updated', onAvatarUpdated)
+  window.addEventListener('parksafe-avatar-updated', onAvatarUpdated)
   document.addEventListener('click', onDocumentClick)
 })
 
 onUnmounted(() => {
-  window.removeEventListener('parkly-avatar-updated', onAvatarUpdated)
+  window.removeEventListener('parksafe-avatar-updated', onAvatarUpdated)
   document.removeEventListener('click', onDocumentClick)
   notificationsStore.stopPolling()
 })
@@ -143,9 +143,9 @@ async function logout() {
     />
 
     <aside class="operator-sidebar" :class="{ 'is-open': sidebarOpen }">
-      <router-link to="/operator" class="operator-brand" aria-label="Parkly operator overview">
+      <router-link to="/operator" class="operator-brand" aria-label="ParkSafe operator overview">
         <img :src="logoUrl" alt="" class="operator-brand-mark" />
-        <span class="operator-brand-name">Parkly<span>.</span></span>
+        <span class="operator-brand-name">ParkSafe<span>.</span></span>
         <span class="operator-brand-tag">OPERATOR</span>
       </router-link>
 
@@ -248,7 +248,7 @@ async function logout() {
             <Icon name="menu" />
           </button>
           <div>
-            <p class="operator-topbar-eyebrow">PARKLY OPERATOR CONSOLE</p>
+            <p class="operator-topbar-eyebrow">PARKSAFE OPERATOR CONSOLE</p>
             <h1>{{ pageTitle }}</h1>
           </div>
         </div>
@@ -257,7 +257,7 @@ async function logout() {
             <i /> {{ isPreview ? 'Preview data' : 'Live DB Sync' }}
           </span>
 
-          <router-link to="/" class="operator-topbar-pill" title="Return to public Parkly website">
+          <router-link to="/" class="operator-topbar-pill" title="Return to public ParkSafe website">
             <Icon name="home" />
             <span>Public Site</span>
           </router-link>
@@ -300,7 +300,7 @@ async function logout() {
                   :class="{ 'is-unread': !item.read_at }"
                   @click="handleNotificationClick(item)"
                 >
-                  <strong>{{ item.data?.title || 'Parkly Alert' }}</strong>
+                  <strong>{{ item.data?.title || 'ParkSafe Alert' }}</strong>
                   <p>{{ item.data?.message || '' }}</p>
                 </li>
               </ul>
@@ -325,7 +325,7 @@ async function logout() {
         <router-view />
       </main>
       <footer class="operator-footer">
-        <span>© 2026 Parkly Technologies</span>
+        <span>© 2026 ParkSafe Technologies</span>
         <span>Parking, made simpler.</span>
       </footer>
     </section>
@@ -447,7 +447,7 @@ async function logout() {
   transition: background-color .18s ease, color .18s ease;
 }
 
-.operator-nav-link > .parkly-sprite-icon {
+.operator-nav-link > .parksafe-sprite-icon {
   width: 18px;
   height: 18px;
 }
@@ -503,7 +503,7 @@ async function logout() {
   background: var(--color-primary-light);
 }
 
-.operator-sidebar-help .help-icon .parkly-sprite-icon {
+.operator-sidebar-help .help-icon .parksafe-sprite-icon {
   width: 15px;
 }
 
@@ -528,7 +528,7 @@ async function logout() {
   text-decoration: none;
 }
 
-.operator-sidebar-help a .parkly-sprite-icon {
+.operator-sidebar-help a .parksafe-sprite-icon {
   width: 14px;
 }
 
@@ -593,7 +593,7 @@ async function logout() {
   background: var(--color-surface-subtle);
 }
 
-.account-settings-link .parkly-sprite-icon {
+.account-settings-link .parksafe-sprite-icon {
   width: 17px;
 }
 
@@ -610,7 +610,7 @@ async function logout() {
   background: rgba(220, 38, 38, .1) !important;
 }
 
-.operator-logout .parkly-sprite-icon {
+.operator-logout .parksafe-sprite-icon {
   width: 17px;
 }
 
@@ -690,7 +690,7 @@ async function logout() {
   background: var(--color-primary-light);
 }
 
-.operator-topbar-pill .parkly-sprite-icon {
+.operator-topbar-pill .parksafe-sprite-icon {
   width: 15px;
   height: 15px;
 }
@@ -718,7 +718,7 @@ async function logout() {
   color: var(--color-primary);
 }
 
-.operator-icon-btn .parkly-sprite-icon {
+.operator-icon-btn .parksafe-sprite-icon {
   width: 17px;
   height: 17px;
 }
@@ -830,7 +830,7 @@ async function logout() {
   text-decoration: none;
 }
 
-.operator-notif-all .parkly-sprite-icon {
+.operator-notif-all .parksafe-sprite-icon {
   width: 13px;
 }
 
@@ -870,7 +870,7 @@ async function logout() {
   line-height: 1.5;
 }
 
-.operator-preview-banner > .parkly-sprite-icon {
+.operator-preview-banner > .parksafe-sprite-icon {
   width: 17px;
   flex: 0 0 17px;
   color: color-mix(in srgb, #b45309 76%, var(--color-text));
@@ -904,7 +904,7 @@ async function logout() {
   background: var(--color-surface);
 }
 
-.operator-menu-button .parkly-sprite-icon {
+.operator-menu-button .parksafe-sprite-icon {
   width: 18px;
 }
 
@@ -1002,7 +1002,7 @@ async function logout() {
 
 <style>
 /* =====================================================================
-   PARKLY OPERATOR CONSOLE — DESIGN SYSTEM LAYER
+   PARKSAFE OPERATOR CONSOLE — DESIGN SYSTEM LAYER
    Shared tokens + component normalisation for every /operator/* page.
    HCI principles applied: consistent hierarchy, 44px touch targets,
    visible focus states, AA contrast, reduced motion support.
@@ -1032,7 +1032,7 @@ async function logout() {
   font-weight: 600;
   border-radius: 11px;
 }
-.operator-app .operator-nav-link > .parkly-sprite-icon:first-child {
+.operator-app .operator-nav-link > .parksafe-sprite-icon:first-child {
   width: 32px;
   height: 32px;
   padding: 7px;
@@ -1040,7 +1040,7 @@ async function logout() {
   background: var(--color-surface-subtle);
   transition: background-color .15s ease, color .15s ease;
 }
-.operator-app .operator-nav-link.is-active > .parkly-sprite-icon:first-child { color: #fff; background: var(--color-primary); }
+.operator-app .operator-nav-link.is-active > .parksafe-sprite-icon:first-child { color: #fff; background: var(--color-primary); }
 .operator-app .operator-nav-link.is-active { font-weight: 700; }
 .sidebar-notif-dot {
   margin-left: auto;
@@ -1215,7 +1215,7 @@ async function logout() {
     transition: color .15s ease, background-color .15s ease;
   }
 
-  .operator-bottom-link .parkly-sprite-icon {
+  .operator-bottom-link .parksafe-sprite-icon {
     width: 18px;
     height: 18px;
   }

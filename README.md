@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="frontend/public/logo.png" alt="Parkly Logo" width="84" />
-  <h1>Parkly — AI-Powered Smart Parking Platform</h1>
+  <img src="frontend/public/logo.png" alt="ParkSafe Logo" width="84" />
+  <h1>ParkSafe — AI-Powered Smart Parking Platform</h1>
   <p><strong>Dhaka-first parking discovery, live operator-reported availability, and online bay reservation.</strong></p>
 
   <p>
@@ -14,7 +14,7 @@
 ---
 
 ## 01 · Project Identity
-- **Project Name:** Parkly
+- **Project Name:** ParkSafe
 - **Tagline:** Find your space. Park with confidence.
 - **Repository:** [TheSourav-001/parkly-parking-platform](https://github.com/TheSourav-001/parkly-parking-platform)
 - **Documentation:** [Design & Architecture Specs](docs/parking-details-spec.md)
@@ -22,7 +22,7 @@
 ---
 
 ## 02 · Project Overview
-**Parkly** is a full-stack parking discovery, reservation, and AI-assisted guidance platform tailored for Dhaka's commercial and public parking hubs.
+**ParkSafe** is a full-stack parking discovery, reservation, and AI-assisted guidance platform tailored for Dhaka's commercial and public parking hubs.
 
 - **Problem Statement:** Drivers in Dhaka face unpredictable parking availability, unclear hourly rates, and zero advance bay reservation.
 - **Objectives:** Provide accurate, database-backed facility discovery across Dhaka's zones, vehicle-specific pricing, operator-reported slot availability, and seamless online booking.
@@ -31,11 +31,11 @@
 ---
 
 ## 03 · Product Experience
-Parkly supports both **Light Mode** (frosted mint/white glass surfaces over a subtle green grid) and **Dark Mode** (deep navy/teal surfaces):
-- **Homepage & Discovery:** Split map + Direct Search / Ask Parkly AI tabs, Dhaka zone coverage, and featured hubs.
+ParkSafe supports both **Light Mode** (frosted mint/white glass surfaces over a subtle green grid) and **Dark Mode** (deep navy/teal surfaces):
+- **Homepage & Discovery:** Split map + Direct Search / Ask ParkSafe AI tabs, Dhaka zone coverage, and featured hubs.
 - **Parking Details (`/parking/:id`):** Deep-teal hero card with live availability donut gauge, 1+3 photo gallery with lightbox, interactive map, Hourly/Daily/Monthly rates, amenities, entry specs, reviews (`/parking/:id/reviews`), and FAQ accordion.
 - **Booking & Payment (`/booking/:facilityId`):** Multi-step reservation flow with vehicle selection, duration, review, SSLCOMMERZ payment, and confirmation.
-- **Ask Parkly AI (`/ask-parkly`):** Multi-language (Bangla, English, Banglish) voice-enabled assistant with **Send My Location** GPS discovery and automatic multi-provider LLM failover.
+- **Ask ParkSafe AI (`/ask-parksafe`):** Multi-language (Bangla, English, Banglish) voice-enabled assistant with **Send My Location** GPS discovery and automatic multi-provider LLM failover.
 
 ### Operator dashboard local preview
 Run the frontend in Vite development mode and open `http://localhost:5173/operator` to inspect the dashboard shell without signing in. For a populated visual preview, open `http://localhost:5173/operator?preview=1`; this opt-in development-only mode uses clearly labeled sample data, disables saves, and does not send operator API requests. Without preview mode, operator API requests remain protected and require an active operator session. Production builds keep the authentication and active-operator route checks and never use preview data.
@@ -98,7 +98,7 @@ sequenceDiagram
   API-->>FE: Booking confirmed & invoice ready
 ```
 
-### 4. Parkly AI Architecture
+### 4. ParkSafe AI Architecture
 ```text
 [User Query / Voice / GPS]
           |
@@ -118,7 +118,7 @@ sequenceDiagram
 
 ## 04.1 · Official Project Structure
 ```text
-parkly-parking-platform/
+parksafe-parking-platform/
 ├── README.md
 ├── docs/
 │   └── parking-details-spec.md        # Exact UI & design token specification
@@ -138,20 +138,20 @@ parkly-parking-platform/
     ├── public/images/                 # Facility, policy, and vehicle assets
     └── src/
         ├── components/
-        │   ├── chat/                  # ParklyChatInterface.vue
+        │   ├── chat/                  # ParkSafeChatInterface.vue
         │   ├── common/                # AppSplashScreen.vue, RouteErrorBoundary.vue
         │   ├── home/                  # SearchWidget.vue, HeroSection.vue, etc.
         │   ├── icons/                 # SpriteIcons.vue, Icon.vue
         │   ├── layout/                # Navbar.vue, SiteFooter.vue
-        │   └── parking/               # ParklyMap.vue
+        │   └── parking/               # ParkSafeMap.vue
         ├── composables/               # useStreetImagery.js
         ├── data/                      # dhakaFacilities.js, vehicleCategories.js
-        ├── router/index.js            # SPA routes (/parking/:id, /parking/:id/reviews, /ask-parkly, etc.)
-        ├── services/                  # api.js, facilityService.js, parklyAiService.js
+        ├── router/index.js            # SPA routes (/parking/:id, /parking/:id/reviews, /ask-parksafe, etc.)
+        ├── services/                  # api.js, facilityService.js, parksafeAiService.js
         ├── stores/                    # auth.js, parking.js, searchFilters.js, facilityDetails.js, reviews.js
         ├── style.css                  # Global theme tokens, green grid, glassmorphism
         ├── test/                      # Vitest unit & lifecycle tests
-        └── views/                     # ParkingDetailsView.vue, ParkingReviewsView.vue, AskParklyView.vue, etc.
+        └── views/                     # ParkingDetailsView.vue, ParkingReviewsView.vue, AskParkSafeView.vue, etc.
 ```
 
 ### 5. User Journey Flowchart
@@ -169,7 +169,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   Driver((Driver)) --> D1[Search & Filter Parking]
-  Driver --> D2[Ask Parkly AI]
+  Driver --> D2[Ask ParkSafe AI]
   Driver --> D3[Book & Pay Online]
   Driver --> D4[Write Reviews]
   Operator((Operator)) --> O1[Update Slot Availability]
@@ -268,7 +268,7 @@ php backend/artisan test
 ---
 
 ## 10 · Project Management & License
-- **Implemented:** Discovery, Map, Parking Details, Review System, Booking & Payment, Parkly AI Chat, Light/Dark Themes.
+- **Implemented:** Discovery, Map, Parking Details, Review System, Booking & Payment, ParkSafe AI Chat, Light/Dark Themes.
 - **License:** MIT License.
 
 ---

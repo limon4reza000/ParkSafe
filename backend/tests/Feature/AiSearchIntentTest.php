@@ -35,13 +35,13 @@ class AiSearchIntentTest extends TestCase
             ->assertJson(['intent' => 'smalltalk', 'facilities' => []]);
     }
 
-    public function test_about_parkly_booking_question_returns_explanation_without_search(): void
+    public function test_about_parksafe_booking_question_returns_explanation_without_search(): void
     {
         Http::fake();
 
         $res = $this->postJson('/api/ai/search', ['query' => 'How does booking work?']);
         $res->assertStatus(200)
-            ->assertJson(['intent' => 'about_parkly', 'facilities' => []]);
+            ->assertJson(['intent' => 'about_parksafe', 'facilities' => []]);
     }
 
     public function test_incomplete_parking_request_asks_clarifying_question_without_search(): void

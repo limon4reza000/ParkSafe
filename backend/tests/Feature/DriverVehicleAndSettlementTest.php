@@ -47,7 +47,7 @@ class DriverVehicleAndSettlementTest extends TestCase
         $operator = User::factory()->create(['role' => 'operator', 'is_active' => true]);
         $res = $this->actingAs($operator)->getJson('/api/v1/operator/dashboard/overview');
         $res->assertOk();
-        $this->assertEquals(config('parkly.operator_commission_rate'), $res->json('data.commission_rate'));
+        $this->assertEquals(config('parksafe.operator_commission_rate'), $res->json('data.commission_rate'));
     }
 
     public function test_settlement_endpoint_counts_only_paid_non_refunded_bookings(): void

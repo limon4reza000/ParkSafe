@@ -260,7 +260,7 @@ class AdminOperationsController extends Controller
             if ($validated['status'] === 'approved') {
                 if (!$matchingUser) {
                     $matchingUser = User::create([
-                        'name' => $enquiry->contact_name ?? $enquiry->facility_name ?? 'Parkly Operator',
+                        'name' => $enquiry->contact_name ?? $enquiry->facility_name ?? 'ParkSafe Operator',
                         'email' => $enquiry->email,
                         'phone' => $enquiry->phone ?? null,
                         'password' => \Illuminate\Support\Facades\Hash::make(\Illuminate\Support\Str::random(24)),
@@ -460,7 +460,7 @@ class AdminOperationsController extends Controller
     {
         $ids = ParkingFacility::pluck('id');
         foreach ($ids as $id) {
-            Cache::forget("parkly_facility_details_{$id}");
+            Cache::forget("parksafe_facility_details_{$id}");
         }
 
         AuditLogService::record($request, 'system.clear_facility_cache', 'System', null, null, ['cleared_count' => $ids->count()]);

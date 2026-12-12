@@ -6,7 +6,7 @@ use App\Models\Booking;
 use App\Models\ParkingFacility;
 use App\Models\User;
 use App\Models\VehicleType;
-use App\Notifications\ParklyEventNotification;
+use App\Notifications\ParkSafeEventNotification;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
@@ -64,9 +64,9 @@ class CheckInReminderTimezoneTest extends TestCase
         Booking::whereIn('booking_status', ['confirmed', 'active'])
             ->whereBetween('planned_start_at', [$windowStart, $windowEnd])
             ->with('user')
-            ->each(fn ($b) => $b->user?->notify(new ParklyEventNotification('checkin_reminder', 'Check-in Reminder', "Your booking {$b->booking_reference} starts in 30 minutes.")));
+            ->each(fn ($b) => $b->user?->notify(new ParkSafeEventNotification('checkin_reminder', 'Check-in Reminder', "Your booking {$b->booking_reference} starts in 30 minutes.")));
 
-        Notification::assertSentToTimes($driver, ParklyEventNotification::class, 1);
+        Notification::assertSentToTimes($driver, ParkSafeEventNotification::class, 1);
         Carbon::setTestNow();
     }
 }

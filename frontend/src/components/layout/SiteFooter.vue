@@ -358,7 +358,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <footer class="parkly-meadow-footer" role="contentinfo" id="footer">
+  <footer class="parksafe-meadow-footer" role="contentinfo" id="footer">
     <!-- =========================================================
          TOP MEADOW SCENE: 6 Hills + Editorial Serif Headline
          ========================================================= -->
@@ -419,8 +419,8 @@ onUnmounted(() => {
         <div class="ground-top-row">
           <div class="brand-summary">
             <div class="brand-logo-lockup">
-              <img :src="logoUrl" alt="Parkly" class="brand-logo-img" width="34" height="34" />
-              <span class="brand-name">Parkly</span>
+              <img :src="logoUrl" alt="ParkSafe" class="brand-logo-img" width="34" height="34" />
+              <span class="brand-name">ParkSafe</span>
             </div>
             <p class="brand-tagline">{{ footerConfig.brand.description }}</p>
             <div class="contact-pill-row">
@@ -512,7 +512,7 @@ onUnmounted(() => {
         <div class="ground-bottom-bar">
           <div class="bottom-left-group">
             <p class="copyright-line">
-              &copy; {{ currentYear }} Parkly Technologies. All rights reserved.
+              &copy; {{ currentYear }} ParkSafe Technologies. All rights reserved.
             </p>
             <p class="disclaimer-line">
               {{ footerConfig.disclaimer.text }}
@@ -580,7 +580,7 @@ onUnmounted(() => {
 /* =========================================================
    CONTAINER & GROUND TOKENS
    ========================================================= */
-.parkly-meadow-footer {
+.parksafe-meadow-footer {
   width: 100%;
   position: relative;
   margin-top: auto;
@@ -589,7 +589,7 @@ onUnmounted(() => {
   color: #F8FAFC;
 }
 
-:root[data-theme='dark'] .parkly-meadow-footer {
+:root[data-theme='dark'] .parksafe-meadow-footer {
   background-color: #070D14; /* Deep dark slate-ink */
 }
 

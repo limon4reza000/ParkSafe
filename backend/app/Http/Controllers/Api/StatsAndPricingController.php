@@ -90,7 +90,7 @@ class StatsAndPricingController extends Controller
      * POST /api/ai/search
      * Intent-classified conversational AI + grounded DB search
      */
-    public function aiSearch(Request $request, \App\Services\ParklyAiService $aiService): JsonResponse
+    public function aiSearch(Request $request, \App\Services\ParkSafeAiService $aiService): JsonResponse
     {
         $validated = $request->validate([
             'query' => 'required|string|min:1|max:500',

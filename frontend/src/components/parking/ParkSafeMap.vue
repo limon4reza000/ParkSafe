@@ -1,13 +1,13 @@
 <script setup>
 /**
- * ParklyMap Component — Hybrid High-Res Satellite & Street Interactive Map
+ * ParkSafeMap Component — Hybrid High-Res Satellite & Street Interactive Map
  * 
  * Powered by Leaflet with Esri World Imagery (Satellite) + CartoDB Dark/Positron
  * - 100% Authentic High-Resolution Satellite & Aerial Imagery
  * - NO "For development purposes only" watermark
  * - NO billing errors or broken popups
  * - Real Google/Satellite smooth zoom & fly-to animation directly to target parking slots
- * - Branded Parkly "P" pins with pricing & live slot indicator
+ * - Branded ParkSafe "P" pins with pricing & live slot indicator
  * - 2D / Satellite toggle, zoom controls, compass reset & location finder
  */
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
@@ -86,13 +86,13 @@ const externalStreetViewUrl = computed(() =>
   getGoogleMapsStreetViewUrl(streetViewTarget.value.lat, streetViewTarget.value.lng)
 )
 
-// Custom Parkly Pin Maker
+// Custom ParkSafe Pin Maker
 function createPinIcon(facility, isSelected = false) {
   const lowestRate = getFacilityLowestRate(facility)
   const isAvailable = checkAvailability(facility)
 
   const html = `
-    <div class="parkly-map-pin ${isSelected ? 'is-selected' : ''}">
+    <div class="parksafe-map-pin ${isSelected ? 'is-selected' : ''}">
       <div class="pin-badge ${!isAvailable ? 'is-full' : ''}">
         <span class="pin-letter">P</span>
         ${lowestRate ? `<span class="pin-price">৳${lowestRate}</span>` : ''}
@@ -103,7 +103,7 @@ function createPinIcon(facility, isSelected = false) {
 
   return L.divIcon({
     html,
-    className: 'custom-parkly-leaflet-icon',
+    className: 'custom-parksafe-leaflet-icon',
     iconSize: [isSelected ? 64 : 54, isSelected ? 38 : 32],
     iconAnchor: [isSelected ? 32 : 27, isSelected ? 19 : 16],
   })
@@ -452,7 +452,7 @@ onUnmounted(() => {
     try {
       map.remove()
     } catch (e) {
-      console.warn('[ParklyMap] Cleanup error:', e)
+      console.warn('[ParkSafeMap] Cleanup error:', e)
     }
     map = null
   }
@@ -461,7 +461,7 @@ onUnmounted(() => {
 
 <template>
   <div
-    class="parkly-map-container"
+    class="parksafe-map-container"
     :class="{ 'is-mini-mode': miniMode }"
     role="application"
     aria-label="Dhaka interactive parking map"
@@ -727,7 +727,7 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.parkly-map-container {
+.parksafe-map-container {
   position: relative;
   width: 100%;
   height: 100%;
@@ -739,7 +739,7 @@ onUnmounted(() => {
   background-color: #0b1220;
 }
 
-.parkly-map-container.is-mini-mode {
+.parksafe-map-container.is-mini-mode {
   height: 220px;
   min-height: 220px;
   border-radius: 14px;
@@ -989,12 +989,12 @@ onUnmounted(() => {
 
 <!-- Leaflet Custom Icon Styles -->
 <style>
-.custom-parkly-leaflet-icon {
+.custom-parksafe-leaflet-icon {
   background: transparent !important;
   border: none !important;
 }
 
-.parkly-map-pin {
+.parksafe-map-pin {
   cursor: pointer;
   outline: none;
   position: relative;
@@ -1002,12 +1002,12 @@ onUnmounted(() => {
   display: inline-block;
 }
 
-.parkly-map-pin:hover {
+.parksafe-map-pin:hover {
   transform: scale(1.15) translateY(-3px);
   z-index: 1000 !important;
 }
 
-.parkly-map-pin.is-selected {
+.parksafe-map-pin.is-selected {
   transform: scale(1.22) translateY(-4px);
   z-index: 1001 !important;
 }
@@ -1032,7 +1032,7 @@ onUnmounted(() => {
   border-color: #111C2E;
 }
 
-.parkly-map-pin.is-selected .pin-badge {
+.parksafe-map-pin.is-selected .pin-badge {
   background-color: #14B8A6;
   color: #0B1220;
   box-shadow: 0 6px 16px rgba(20, 184, 166, 0.55);
@@ -1078,7 +1078,7 @@ onUnmounted(() => {
   pointer-events: none;
 }
 
-.parkly-map-pin.is-selected .pin-pulse {
+.parksafe-map-pin.is-selected .pin-pulse {
   animation: marker-pulse 1.8s infinite cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 

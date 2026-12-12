@@ -152,9 +152,9 @@ function scrollToStep(idx) {
     <!-- Static Section Header (Outside sticky stage to prevent navbar collision) -->
     <div class="story-static-header">
       <SectionHeader
-        eyebrow="The Parkly Journey"
+        eyebrow="The ParkSafe Journey"
         title="From search to arrival"
-        subtitle="Scroll down to explore how Parkly guides you from location discovery to staff-verified parking."
+        subtitle="Scroll down to explore how ParkSafe guides you from location discovery to staff-verified parking."
       />
     </div>
 

@@ -3,7 +3,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '../services/api'
 import PhotoMorphCard from '../components/ui/PhotoMorphCard.vue'
-import ParklyMap from '../components/parking/ParklyMap.vue'
+import ParkSafeMap from '../components/parking/ParkSafeMap.vue'
 import SpriteIcons from '../components/icons/SpriteIcons.vue'
 import Icon from '../components/icons/Icon.vue'
 import { resolveFacilityPhotos } from '../composables/useStreetImagery'
@@ -180,11 +180,11 @@ const platformFaqs = [
   },
   {
     q: 'What payment methods are supported?',
-    a: 'Parkly supports SSLCOMMERZ digital payments (cards and mobile financial services like bKash/Nagad) as well as verified on-site settlement where enabled.',
+    a: 'ParkSafe supports SSLCOMMERZ digital payments (cards and mobile financial services like bKash/Nagad) as well as verified on-site settlement where enabled.',
   },
   {
     q: 'Can I change or cancel my booking?',
-    a: 'You can view and manage active bookings from your Parkly Profile before your scheduled entry window.',
+    a: 'You can view and manage active bookings from your ParkSafe Profile before your scheduled entry window.',
   },
   {
     q: 'Is there a height or vehicle size limit?',
@@ -637,7 +637,7 @@ watch(
           <div class="hero-content">
             <div class="hero-brand-row">
               <div class="hero-title-group">
-                <span class="facility-category">PARKLY / FACILITY DIRECTORY</span>
+                <span class="facility-category">PARKSAFE / FACILITY DIRECTORY</span>
                 <div class="hero-name-line">
                   <h1 id="facility-name">{{ facility.name || 'Parking Facility' }}</h1>
                   <span v-if="facility.is_verified || facility.verification_status === 'verified'" class="verified-inline-badge">
@@ -776,7 +776,7 @@ watch(
               <span class="detail-icon" aria-hidden="true">i</span>
               <div>
                 <strong>About this facility</strong>
-                <p>{{ facility.description || 'Registered parking facility listed in the Parkly directory.' }}</p>
+                <p>{{ facility.description || 'Registered parking facility listed in the ParkSafe directory.' }}</p>
               </div>
             </div>
 
@@ -817,7 +817,7 @@ watch(
             </div>
 
             <div class="mini-map-wrap">
-              <ParklyMap
+              <ParkSafeMap
                 v-if="hasValidCoordinates"
                 :facilities="mapFacilitiesList"
                 :selected-facility-id="facility.id"

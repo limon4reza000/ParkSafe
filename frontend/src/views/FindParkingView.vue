@@ -7,7 +7,7 @@
 import { ref, computed, watch, onMounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import SearchWidget from '../components/home/SearchWidget.vue'
-import ParklyMap from '../components/parking/ParklyMap.vue'
+import ParkSafeMap from '../components/parking/ParkSafeMap.vue'
 import { useParkingStore } from '../stores/parking'
 
 const parkingStore = useParkingStore()
@@ -136,7 +136,7 @@ watch(
     <div class="fp-container">
       <!-- LEFT: Map Column (desktop) or below search (mobile) -->
       <div class="fp-map-col" :class="{ 'mobile-visible': parkingStore.viewMode === 'map' }">
-        <ParklyMap
+        <ParkSafeMap
           ref="mapRef"
           :facilities="parkingStore.displayFacilities"
           :selected-facility-id="parkingStore.selectedFacilityId"
@@ -240,7 +240,7 @@ watch(
         <div v-if="parkingStore.aiResponse" class="ai-response-card">
           <div class="ai-response-header">
             <span class="ai-sparkle">✨</span>
-            <span>Parkly AI Response</span>
+            <span>ParkSafe AI Response</span>
           </div>
           <p class="ai-response-text">{{ parkingStore.aiResponse }}</p>
         </div>

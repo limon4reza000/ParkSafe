@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-test.describe('Parkly Client-Side Navigation Matrix', () => {
+test.describe('ParkSafe Client-Side Navigation Matrix', () => {
   test.beforeEach(async ({ page }) => {
     // Collect all console errors during page lifecycle
     page.on('console', (msg) => {

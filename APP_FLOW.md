@@ -1,7 +1,7 @@
-# Parkly --- Application Flow & Feature Interaction Specification
+# ParkSafe --- Application Flow & Feature Interaction Specification
 
 **Document:** `APP_FLOW.md`\
-**Product:** Parkly: An AI-Powered Parking Discovery and Booking
+**Product:** ParkSafe: An AI-Powered Parking Discovery and Booking
 Platform\
 **Version:** 1.0 \| **Status:** Implementation Blueprint\
 **Audience:** Product, UI/UX, frontend, backend, database, and QA teams\
@@ -14,20 +14,20 @@ MySQL/MariaDB (XAMPP-compatible)\
 
 ## 1. Purpose
 
-This document defines how Parkly screens, features, roles, backend
+This document defines how ParkSafe screens, features, roles, backend
 services, database records, and external integrations connect. It is an
 implementation and QA blueprint, not just a screen list.
 
 **Source-of-truth rule:** Laravel and the database are authoritative for
 prices, availability records, booking state, permissions, and payment
-state. Google Maps provides mapping context; it is not Parkly's parking
+state. Google Maps provides mapping context; it is not ParkSafe's parking
 inventory. Gemini can interpret requests and help rank real database
 results; it must never invent facilities, prices, availability,
 bookings, or payment outcomes.
 
 ## 2. Product Summary
 
-Parkly helps drivers discover registered parking facilities, compare
+ParkSafe helps drivers discover registered parking facilities, compare
 recorded availability and prices, choose vehicle type and duration, book
 a facility, complete the configured payment flow, and receive a digital
 invoice. Administrators manage facilities, pricing, recorded
@@ -102,7 +102,7 @@ request.
 
 ## 5. End-to-End Driver Journey
 
-1.  Driver opens Parkly and starts a parking search.
+1.  Driver opens ParkSafe and starts a parking search.
 2.  Driver chooses GPS location or manual location selection: **Division
     → District → Thana → Area**. GPS permission is optional.
 3.  Driver enters filters or a natural-language request such as "Find
@@ -110,10 +110,10 @@ request.
 4.  Standard search submits structured filters. AI search sends the
     request to Gemini for intent extraction, then validates the
     extracted criteria.
-5.  Laravel queries registered Parkly facilities and matches location,
+5.  Laravel queries registered ParkSafe facilities and matches location,
     supported vehicle type, price, and recorded availability.
 6.  Results appear in a list and on Google Maps. Both views use the same
-    returned Parkly records.
+    returned ParkSafe records.
 7.  Driver opens a facility, selects vehicle type and duration, and
     requests a quote.
 8.  Laravel calculates the fee using stored pricing rules and returns
@@ -140,7 +140,7 @@ request.
 
 ### 6.1 Landing Page
 
-**Flow:** Load public shell → show Parkly value proposition and search
+**Flow:** Load public shell → show ParkSafe value proposition and search
 entry point → user selects GPS, manual, standard, or AI search. Public
 discovery may be allowed; authentication is required at the point
 defined by the booking policy.
@@ -157,7 +157,7 @@ appear in list and map.
 **Rules:** Request location only after user action. If permission is
 denied, unavailable, or times out, offer manual selection. Use
 coordinates for the search purpose only. Do not treat Google Maps place
-results as registered bookable Parkly facilities.
+results as registered bookable ParkSafe facilities.
 
 **Connects to:** Search API, facility records, distance ranking, map
 display.
@@ -193,7 +193,7 @@ hours."
 **Flow:** User submits text → Laravel validates it → backend sends
 minimum necessary request to Gemini → Gemini returns structured intent
 (location, vehicle, duration, budget if stated) → Laravel
-validates/normalizes it → Search Service queries Parkly database →
+validates/normalizes it → Search Service queries ParkSafe database →
 ranking uses only real returned records → same result list/map is shown.
 
 **Boundaries:** - Gemini does not directly query or mutate the
@@ -268,7 +268,7 @@ expiry policy is implemented. Enforce transitions centrally.
 session if credentials are configured → user completes provider checkout
 → provider redirects/calls back → Laravel verifies the transaction
 server-side → stores verified result idempotently → updates
-booking/payment state → UI fetches authoritative Parkly status.
+booking/payment state → UI fetches authoritative ParkSafe status.
 
 Never expose secret credentials in Vue. Verify amount, currency,
 transaction/reference, and expected booking. Handle duplicate callbacks
@@ -371,7 +371,7 @@ flowchart TD
     H --> I[Laravel Validates Intent]
     I --> G
     G --> J[Search Service]
-    J --> K[(Parkly Facility / Price / Availability Data)]
+    J --> K[(ParkSafe Facility / Price / Availability Data)]
     K --> L[Matching and Ranking]
     L --> M[Results List + Google Map]
     M --> N[Facility Details]
@@ -417,7 +417,7 @@ result UI as standard search.**
   ------------------------------------------------------------------------------
   Data                           Authoritative source    Dependent features
   ------------------------------ ----------------------- -----------------------
-  Registered facilities          Parkly database         Search, map, list,
+  Registered facilities          ParkSafe database         Search, map, list,
                                                          details, admin
 
   Coordinates                    Facility record,        Distance ranking and
@@ -590,7 +590,7 @@ details, API keys, secrets, or internal errors.
 
 ### Google Maps Platform
 
-Displays facility locations and map context. Parkly facility records
+Displays facility locations and map context. ParkSafe facility records
 remain the source for registered facilities and bookable inventory.
 Restrict API keys appropriately.
 
@@ -685,7 +685,7 @@ production payments without valid merchant configuration
 
 Current entry verification is manual using booking details/invoice.
 Availability updates are manual. Google Maps is a mapping integration,
-not Parkly's parking inventory.
+not ParkSafe's parking inventory.
 
 ## 18. Decisions Required Before Production
 

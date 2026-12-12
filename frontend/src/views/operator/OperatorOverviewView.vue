@@ -317,7 +317,7 @@ onMounted(loadOverview)
 
 .page-intro .eyebrow { color: #7BE8C4; }
 .page-intro .muted-copy { color: rgba(255, 255, 255, .78); }
-.page-intro :deep(.parkly-button) {
+.page-intro :deep(.parksafe-button) {
   min-height: 44px;
   color: #063B33;
   background: #fff;
@@ -386,7 +386,7 @@ onMounted(loadOverview)
   border-radius: 11px;
 }
 
-.metric-icon .parkly-sprite-icon {
+.metric-icon .parksafe-sprite-icon {
   width: 19px;
   height: 19px;
 }
@@ -478,7 +478,7 @@ onMounted(loadOverview)
   background: rgba(220, 38, 38, .12);
 }
 
-.ops-alert-icon .parkly-sprite-icon {
+.ops-alert-icon .parksafe-sprite-icon {
   width: 17px;
   height: 17px;
 }
@@ -531,7 +531,7 @@ onMounted(loadOverview)
   text-decoration: none;
 }
 
-.text-link .parkly-sprite-icon {
+.text-link .parksafe-sprite-icon {
   width: 14px;
 }
 
@@ -544,7 +544,7 @@ onMounted(loadOverview)
   background: var(--color-surface-subtle);
 }
 
-.panel-icon-link .parkly-sprite-icon {
+.panel-icon-link .parksafe-sprite-icon {
   width: 15px;
 }
 
@@ -569,7 +569,7 @@ onMounted(loadOverview)
   background: var(--color-primary-light);
 }
 
-.booking-symbol .parkly-sprite-icon {
+.booking-symbol .parksafe-sprite-icon {
   width: 17px;
 }
 
@@ -693,7 +693,7 @@ onMounted(loadOverview)
   background: var(--color-primary-light);
 }
 
-.empty-icon .parkly-sprite-icon {
+.empty-icon .parksafe-sprite-icon {
   width: 18px;
 }
 
@@ -806,7 +806,7 @@ onMounted(loadOverview)
     align-items: flex-start;
   }
 
-  .page-intro :deep(.parkly-button) {
+  .page-intro :deep(.parksafe-button) {
     padding-inline: 12px;
     font-size: 11px;
   }

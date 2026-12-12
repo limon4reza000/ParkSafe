@@ -29,7 +29,7 @@ class SupportController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Thank you for contacting Parkly. Our support team will review your message and reply via email.',
+            'message' => 'Thank you for contacting ParkSafe. Our support team will review your message and reply via email.',
             'id' => $message->id,
         ], 201);
     }
@@ -59,7 +59,7 @@ class SupportController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Operator enquiry received. A Parkly representative will contact you to verify facility documentation.',
+            'message' => 'Operator enquiry received. A ParkSafe representative will contact you to verify facility documentation.',
             'id' => $enquiry->id,
         ], 201);
     }
@@ -80,7 +80,7 @@ class SupportController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'You are now subscribed to Parkly platform announcements and coverage updates.',
+            'message' => 'You are now subscribed to ParkSafe platform announcements and coverage updates.',
         ], 201);
     }
 }

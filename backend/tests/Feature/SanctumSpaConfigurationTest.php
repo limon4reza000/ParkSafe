@@ -53,7 +53,7 @@ class SanctumSpaConfigurationTest extends TestCase
         $response->assertOk();
         $response->assertJson([
             'status' => 'healthy',
-            'platform' => 'Parkly API',
+            'platform' => 'ParkSafe API',
         ]);
         $response->assertHeader('Access-Control-Allow-Origin', 'http://localhost:5173');
         $response->assertHeader('Access-Control-Allow-Credentials', 'true');

@@ -3,7 +3,7 @@
  * ProfileView Component
  * Route: /profile
  *
- * Parkly — Premium User Dashboard
+ * ParkSafe — Premium User Dashboard
  * Inspired by Stripe Dashboard, Linear, Apple HIG, and modern mobility platforms.
  * 
  * Strict specifications adhered to:
@@ -18,7 +18,7 @@
  * - Identity & Security with real account verification signals
  * - Saved Garages & Mobility Analytics
  * - Compact Quick Actions dock
- * - Minimalist footer ("© 2026 Parkly Technologies. All rights reserved.")
+ * - Minimalist footer ("© 2026 ParkSafe Technologies. All rights reserved.")
  * - Complete responsive design (Desktop, Tablet, Mobile)
  */
 import { ref, reactive, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
@@ -497,7 +497,7 @@ function handleAvatarChange(event) {
     } catch {
       // ignore storage quota errors
     }
-    window.dispatchEvent(new CustomEvent('parkly-avatar-updated', { detail: dataUrl }))
+    window.dispatchEvent(new CustomEvent('parksafe-avatar-updated', { detail: dataUrl }))
     profileSuccessMsg.value = 'Profile photo updated and saved.'
   }
   reader.readAsDataURL(file)
@@ -540,7 +540,7 @@ function clearAvatarPreview() {
   } catch {
     // ignore
   }
-  window.dispatchEvent(new CustomEvent('parkly-avatar-updated', { detail: '' }))
+  window.dispatchEvent(new CustomEvent('parksafe-avatar-updated', { detail: '' }))
   if (avatarInput.value) {
     avatarInput.value.value = ''
   }
@@ -835,7 +835,7 @@ async function handleSendEmailVerification() {
   <div class="dashboard-page" :class="{ 'is-dark': currentTheme === 'dark' }">
     <div v-if="isLoading" class="dashboard-loading">
       <div class="loading-spinner"></div>
-      <p>Loading your Parkly dashboard...</p>
+      <p>Loading your ParkSafe dashboard...</p>
     </div>
 
     <div v-else-if="user" class="dashboard-container">
@@ -1024,7 +1024,7 @@ async function handleSendEmailVerification() {
                 <div class="pass-brand">
                   <span class="pass-mark">P</span>
                   <div>
-                    <h3 class="pass-title">PARKLY DIGITAL GATE PASS</h3>
+                    <h3 class="pass-title">PARKSAFE DIGITAL GATE PASS</h3>
                     <span class="pass-sub">{{ roleLabel }} Tier</span>
                   </div>
                 </div>
@@ -1479,7 +1479,7 @@ async function handleSendEmailVerification() {
                 <div class="area-chart-wrap">
                   <svg viewBox="0 0 320 125" class="area-svg">
                     <defs>
-                      <linearGradient id="parklyAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <linearGradient id="parksafeAreaGrad" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.38" />
                         <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.02" />
                       </linearGradient>
@@ -1487,7 +1487,7 @@ async function handleSendEmailVerification() {
                     <line x1="20" y1="25" x2="305" y2="25" stroke="rgba(148,163,184,0.16)" stroke-dasharray="3 3" />
                     <line x1="20" y1="64" x2="305" y2="64" stroke="rgba(148,163,184,0.16)" stroke-dasharray="3 3" />
                     <line x1="20" y1="102" x2="305" y2="102" stroke="rgba(148,163,184,0.25)" />
-                    <path :d="analyticsData.areaPath" fill="url(#parklyAreaGrad)" />
+                    <path :d="analyticsData.areaPath" fill="url(#parksafeAreaGrad)" />
                     <path :d="analyticsData.linePath" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
                     <g
                       v-for="(pt, idx) in analyticsData.timePoints"
@@ -1579,7 +1579,7 @@ async function handleSendEmailVerification() {
               </svg>
             </div>
             <h4>Analytics generate after your first trip</h4>
-            <p>Parkly never presents artificial graphs. As soon as you park and settle invoices, genuine analytics on monthly expenditure, frequent parking hours, and preferred locations will render here.</p>
+            <p>ParkSafe never presents artificial graphs. As soon as you park and settle invoices, genuine analytics on monthly expenditure, frequent parking hours, and preferred locations will render here.</p>
           </div>
         </section>
 
@@ -2214,7 +2214,7 @@ async function handleSendEmailVerification() {
 
       <!-- ================= 4. MINIMAL PRODUCTION FOOTER ================= -->
       <footer class="dashboard-footer">
-        <p>&copy; 2026 Parkly Technologies. All rights reserved.</p>
+        <p>&copy; 2026 ParkSafe Technologies. All rights reserved.</p>
       </footer>
 
       <!-- ================= 5. PHONE OTP VERIFICATION MODAL ================= -->

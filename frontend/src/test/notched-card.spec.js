@@ -8,7 +8,7 @@ describe('NotchedCard Component', () => {
       props: {
         to: '/privacy',
         title: 'Zero Card Storage',
-        description: 'Parkly never stores card numbers.',
+        description: 'ParkSafe never stores card numbers.',
       },
       slots: {
         badge: '<span class="test-badge">SSLCOMMERZ</span>',
@@ -27,7 +27,7 @@ describe('NotchedCard Component', () => {
 
     expect(wrapper.find('a').attributes('href')).toBe('/privacy')
     expect(wrapper.text()).toContain('Zero Card Storage')
-    expect(wrapper.text()).toContain('Parkly never stores card numbers.')
+    expect(wrapper.text()).toContain('ParkSafe never stores card numbers.')
     expect(wrapper.find('.test-badge').exists()).toBe(true)
     expect(wrapper.find('.test-meta').exists()).toBe(true)
     expect(wrapper.find('.test-cover').exists()).toBe(true)

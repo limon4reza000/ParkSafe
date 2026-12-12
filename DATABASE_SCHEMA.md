@@ -1,16 +1,16 @@
-# Parkly — Database Schema Design
+# ParkSafe — Database Schema Design
 
 **Document:** `DATABASE_SCHEMA.md`  
-**Product:** Parkly: An AI-Powered Parking Discovery and Booking Platform  
+**Product:** ParkSafe: An AI-Powered Parking Discovery and Booking Platform  
 **Target RDBMS:** MySQL / MariaDB (Tested on local MariaDB 10.4.32 / Laravel 12)  
 **Status:** Proposed Architecture & Schema Baseline (Draft for Team Approval)  
-**Companion Documents:** [`Parkly_PRD.md`](file:///d:/parkly-parking-platform/Parkly_PRD.md), [`TRD.md`](file:///d:/parkly-parking-platform/TRD.md), [`APP_FLOW.md`](file:///d:/parkly-parking-platform/APP_FLOW.md)
+**Companion Documents:** [`ParkSafe_PRD.md`](file:///d:/parksafe-parking-platform/ParkSafe_PRD.md), [`TRD.md`](file:///d:/parksafe-parking-platform/TRD.md), [`APP_FLOW.md`](file:///d:/parksafe-parking-platform/APP_FLOW.md)
 
 ---
 
 ## 1. Executive Summary & Design Principles
 
-The Parkly database schema is designed according to the authoritative requirements set out in the PRD, TRD, and Application Flow documents.
+The ParkSafe database schema is designed according to the authoritative requirements set out in the PRD, TRD, and Application Flow documents.
 
 ### Key Architectural Tenets:
 1. **Registered Facilities are the Sole Source of Inventory:** Only facilities explicitly registered in `parking_facilities` can be searched or booked. Google Maps is strictly a visual and geographic assistance layer, not an inventory or capacity store.
@@ -646,7 +646,7 @@ erDiagram
 ---
 
 ### 4.2 Interaction Between Manual Capacity Updates and Active Reservations
-In Parkly, availability is entered manually by administrators/operators (PRD §5.1, TRD §7.7, APP_FLOW §6.16) because there are no hardware loop detectors or CCTV sensors.
+In ParkSafe, availability is entered manually by administrators/operators (PRD §5.1, TRD §7.7, APP_FLOW §6.16) because there are no hardware loop detectors or CCTV sensors.
 
 **Operational Rule:**
 - When an operator physically counts spaces and submits a new count `N` via the Admin Dashboard:
@@ -672,7 +672,7 @@ In Parkly, availability is entered manually by administrators/operators (PRD §5
   - Any subsequent edit or deactivation of rows in `facility_vehicle_rates` applies **strictly to future quotes**. Existing `bookings` and their linked `invoices` query their stored snapshot columns, ensuring 100% financial audit immutability.
 - **Sufficiency of Unique Constraint:**
   - The unique constraint `UNIQUE KEY facility_vehicle_rate_unique (parking_facility_id, vehicle_type_id, rate_unit)` allows exactly one rate per vehicle category per facility for a given time unit (e.g. 1 hourly rate for cars, 1 hourly rate for motorcycles).
-  - This matches the documented project scope. Complex dynamic pricing calendars (peak/off-peak, weekend vs weekday, holiday surcharges) are not required by `Parkly_PRD.md` or `TRD.md` and are excluded to prevent premature complexity.
+  - This matches the documented project scope. Complex dynamic pricing calendars (peak/off-peak, weekend vs weekday, holiday surcharges) are not required by `ParkSafe_PRD.md` or `TRD.md` and are excluded to prevent premature complexity.
 
 ---
 
@@ -706,7 +706,7 @@ In Parkly, availability is entered manually by administrators/operators (PRD §5
   - The `invoices` table enforces `UNIQUE KEY invoices_booking_id_unique (booking_id)` and `UNIQUE KEY invoices_number_unique (invoice_number)`.
   - When payment is verified, Laravel creates the invoice inside the same database transaction. Any accidental replay is blocked by the unique constraint at the database level.
 - **Security & PCI-DSS Hygiene:**
-  - Raw card numbers, CVVs, expiration dates, or bank PINs are **never stored** in `payments` or anywhere in the Parkly database. Only sanitized transaction tokens, masked card brand (`payment_method`), and provider response IDs are retained.
+  - Raw card numbers, CVVs, expiration dates, or bank PINs are **never stored** in `payments` or anywhere in the ParkSafe database. Only sanitized transaction tokens, masked card brand (`payment_method`), and provider response IDs are retained.
 
 ---
 
@@ -746,7 +746,7 @@ In Parkly, availability is entered manually by administrators/operators (PRD §5
 
 ## 6. Comparison with Documentation & Open Decisions
 
-The proposed schema adheres strictly to `Parkly_PRD.md`, `TRD.md`, and `APP_FLOW.md`. Below is the status of the open decisions highlighted in Section 22 of the TRD:
+The proposed schema adheres strictly to `ParkSafe_PRD.md`, `TRD.md`, and `APP_FLOW.md`. Below is the status of the open decisions highlighted in Section 22 of the TRD:
 
 1. **Availability Model (TRD 22.3):**
    - *Resolution:* Adopted the **count-based model** (`facility_availabilities`) rather than individual physical bay numbers. This avoids assuming hardware sensors or camera tracking (which are explicitly out of scope).

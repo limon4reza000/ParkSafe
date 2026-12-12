@@ -1,8 +1,8 @@
 <script setup>
 /**
  * GoogleAuthButton Component
- * Reusable Google Sign-In button for Parkly.
- * Styled in line with the Modern Minimal Parkly theme.
+ * Reusable Google Sign-In button for ParkSafe.
+ * Styled in line with the Modern Minimal ParkSafe theme.
  */
 defineProps({
   text: {

@@ -386,8 +386,8 @@ onBeforeUnmount(() => {
           <rect x="730" y="266" width="6" height="18" rx="1" fill="var(--hero-pole)" />
           <rect x="920" y="266" width="6" height="18" rx="1" fill="var(--hero-pole)" />
           <rect x="1060" y="266" width="6" height="18" rx="1" fill="var(--hero-pole)" />
-          <!-- PARKLY signage on canopy -->
-          <text x="700" y="262" font-family="'Inter', sans-serif" font-size="9" font-weight="800" fill="var(--color-primary)" text-anchor="middle" letter-spacing="0.2em">PARKLY SMART FACILITY</text>
+          <!-- PARKSAFE signage on canopy -->
+          <text x="700" y="262" font-family="'Inter', sans-serif" font-size="9" font-weight="800" fill="var(--color-primary)" text-anchor="middle" letter-spacing="0.2em">PARKSAFE SMART FACILITY</text>
 
           <!-- Overhead parking lights (on canopy) -->
           <g class="parking-canopy-lights" opacity="var(--hero-lamp-glow-opacity)">
@@ -695,7 +695,7 @@ onBeforeUnmount(() => {
         </g>
 
         <!-- ======== GPS COORDINATE WATERMARK ======== -->
-        <text x="600" y="476" font-family="'Inter', sans-serif" font-size="6.5" font-weight="600" fill="var(--hero-text-subtle)" opacity="0.35" text-anchor="middle" letter-spacing="0.12em">GPS 23°47'N 90°25'E · PARKLY SMART PARKING</text>
+        <text x="600" y="476" font-family="'Inter', sans-serif" font-size="6.5" font-weight="600" fill="var(--hero-text-subtle)" opacity="0.35" text-anchor="middle" letter-spacing="0.12em">GPS 23°47'N 90°25'E · PARKSAFE SMART PARKING</text>
 
       </svg>
 

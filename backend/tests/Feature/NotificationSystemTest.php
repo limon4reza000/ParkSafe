@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Notifications\Channels\SmsChannel;
-use App\Notifications\ParklyEventNotification;
+use App\Notifications\ParkSafeEventNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -30,11 +30,11 @@ class NotificationSystemTest extends TestCase
             ],
         ]);
 
-        $notif = new ParklyEventNotification(
+        $notif = new ParkSafeEventNotification(
             eventType: 'booking_created',
             title: 'Booking Created',
             message: 'Your bay is reserved.',
-            smsText: 'Parkly: Reserved.'
+            smsText: 'ParkSafe: Reserved.'
         );
 
         $channels = $notif->via($user);
@@ -56,11 +56,11 @@ class NotificationSystemTest extends TestCase
             ],
         ]);
 
-        $notif = new ParklyEventNotification(
+        $notif = new ParkSafeEventNotification(
             eventType: 'payment_succeeded',
             title: 'Payment Confirmed',
             message: 'Payment received.',
-            smsText: 'Parkly: Paid.',
+            smsText: 'ParkSafe: Paid.',
             isCritical: true
         );
 

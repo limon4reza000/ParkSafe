@@ -1,7 +1,7 @@
 <script setup>
 /**
  * AppSplashScreen Component
- * Modern, clean loading screen for Parkly.
+ * Modern, clean loading screen for ParkSafe.
  *
  * Requirements:
  * 1. Car drives full window width from outside left to outside right.
@@ -233,13 +233,13 @@ onBeforeUnmount(() => {
 <template>
   <div
     v-if="isVisible"
-    class="parkly-splash-curtain"
+    class="parksafe-splash-curtain"
     :class="{ 'is-exiting': isExiting }"
     role="status"
     aria-live="polite"
-    aria-label="Loading Parkly"
+    aria-label="Loading ParkSafe"
   >
-    <span class="sr-only">Loading Parkly: {{ displayPercentage }}%</span>
+    <span class="sr-only">Loading ParkSafe: {{ displayPercentage }}%</span>
 
     <div class="splash-stage">
       <!-- 1. BRAND ROW (REVEALS AS CAR PASSES OVER) -->
@@ -247,10 +247,10 @@ onBeforeUnmount(() => {
         <div ref="brandRowRef" class="brand-row">
           <img
             :src="logoUrl"
-            alt="Parkly Logo"
+            alt="ParkSafe Logo"
             class="brand-logo"
           />
-          <span class="brand-name">Parkly</span>
+          <span class="brand-name">ParkSafe</span>
         </div>
 
         <!-- Cover element matching background color that slides right with the car -->
@@ -279,7 +279,7 @@ onBeforeUnmount(() => {
         >
           <img
             :src="carUrl"
-            alt="Parkly Car"
+            alt="ParkSafe Car"
             class="green-car-image"
           />
         </div>
@@ -312,7 +312,7 @@ onBeforeUnmount(() => {
 }
 
 /* Curtain overlay */
-.parkly-splash-curtain {
+.parksafe-splash-curtain {
   position: fixed;
   inset: 0;
   z-index: 999999;
@@ -331,7 +331,7 @@ onBeforeUnmount(() => {
   will-change: opacity, transform;
 }
 
-.parkly-splash-curtain.is-exiting {
+.parksafe-splash-curtain.is-exiting {
   opacity: 0;
   transform: scale(1.01);
   pointer-events: none;
@@ -500,7 +500,7 @@ onBeforeUnmount(() => {
     display: none !important;
   }
 
-  .parkly-splash-curtain {
+  .parksafe-splash-curtain {
     transition: opacity 250ms ease !important;
   }
 }

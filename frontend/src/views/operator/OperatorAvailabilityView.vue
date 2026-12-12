@@ -293,7 +293,7 @@ onMounted(loadInitialData)
             <p class="eyebrow">BY VEHICLE TYPE</p>
             <h3>Rates and available spaces</h3>
           </div>
-          <p>Saved rate changes are marked for Parkly verification before publishing.</p>
+          <p>Saved rate changes are marked for ParkSafe verification before publishing.</p>
         </div>
 
         <div v-if="vehicleRows.length" class="vehicle-management-grid">
@@ -402,7 +402,7 @@ onMounted(loadInitialData)
         </div>
         <div v-else class="empty-panel compact">
           <h3>No active vehicle types available</h3>
-          <p>Vehicle categories are managed by Parkly.</p>
+          <p>Vehicle categories are managed by ParkSafe.</p>
         </div>
       </section>
 
@@ -559,7 +559,7 @@ onMounted(loadInitialData)
   background: var(--color-primary-light);
 }
 
-.selected-facility-icon .parkly-sprite-icon {
+.selected-facility-icon .parksafe-sprite-icon {
   width: 19px;
 }
 
@@ -662,7 +662,7 @@ onMounted(loadInitialData)
   height: 35px;
 }
 
-.vehicle-icon .parkly-sprite-icon {
+.vehicle-icon .parksafe-sprite-icon {
   width: 19px;
 }
 
@@ -731,8 +731,8 @@ onMounted(loadInitialData)
   font-size: 11px;
 }
 
-.rate-editor :deep(.parkly-button),
-.availability-editor :deep(.parkly-button) {
+.rate-editor :deep(.parksafe-button),
+.availability-editor :deep(.parksafe-button) {
   justify-self: start;
   font-size: 11px;
 }
@@ -776,7 +776,7 @@ onMounted(loadInitialData)
   font-size: 11px;
 }
 
-.history-pagination :deep(.parkly-button) {
+.history-pagination :deep(.parksafe-button) {
   min-width: 76px;
 }
 
@@ -842,7 +842,7 @@ onMounted(loadInitialData)
   margin-bottom: 10px;
 }
 
-.empty-icon .parkly-sprite-icon {
+.empty-icon .parksafe-sprite-icon {
   width: 19px;
 }
 
@@ -871,7 +871,7 @@ onMounted(loadInitialData)
   text-decoration: none;
 }
 
-.text-link .parkly-sprite-icon {
+.text-link .parksafe-sprite-icon {
   width: 14px;
 }
 

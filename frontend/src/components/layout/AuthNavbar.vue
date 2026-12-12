@@ -4,7 +4,7 @@
  * Ultra-compact top navigation header dedicated for Authentication pages.
  * Height: 56px - 60px.
  * Features:
- * - Compact Parkly Logo & Tagline.
+ * - Compact ParkSafe Logo & Tagline.
  * - Subtle "Back to Home" navigation link.
  * - Persistent ThemeToggle.
  * - Completely avoids regular marketing links to guarantee a single-viewport fit.
@@ -16,7 +16,7 @@ import ThemeToggle from '../common/ThemeToggle.vue'
   <header class="auth-navbar">
     <div class="auth-nav-container">
       <!-- Brand Logo -->
-      <router-link to="/" class="brand-link" aria-label="Parkly Home">
+      <router-link to="/" class="brand-link" aria-label="ParkSafe Home">
         <div class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-icon">
             <rect width="32" height="32" rx="8" fill="currentColor" />
@@ -27,7 +27,7 @@ import ThemeToggle from '../common/ThemeToggle.vue'
           </svg>
         </div>
         <div class="brand-titles">
-          <span class="brand-name">Parkly</span>
+          <span class="brand-name">ParkSafe</span>
           <span class="brand-tagline">Find. Book. Park.</span>
         </div>
       </router-link>

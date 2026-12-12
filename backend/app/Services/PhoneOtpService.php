@@ -81,7 +81,7 @@ class PhoneOtpService
         Cache::put($cooldownKey, time() + self::RESEND_COOLDOWN_SECONDS, self::RESEND_COOLDOWN_SECONDS);
 
         // Dispatch via SMS gateway (or Log driver for local/dev)
-        $this->dispatchSms($normalizedPhone, "Your Parkly verification code is: {$otp}. It will expire in 5 minutes.");
+        $this->dispatchSms($normalizedPhone, "Your ParkSafe verification code is: {$otp}. It will expire in 5 minutes.");
 
         $response = [
             'success' => true,
